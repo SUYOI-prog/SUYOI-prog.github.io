@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology, Official Data Sources &amp; Update Standards — WattLedger</title>
+  <meta name="description" content="Official primary U.S. EIA, PG&E, and SCE rate data sources, thermodynamic formulas, verification schedule, and known modeling limitations behind WattLedger." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/methodology/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU vs. Flat Guide</a>
+        <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">Winter Heating Guide</a>
+        <a href="/methodology/" aria-current="page">Methodology</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger Home</a> / Methodology &amp; Sources</div>
+    <article class="content-section" style="margin-top:8px;">
+      <h1>Methodology, Official Sources &amp; Update Standards</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">Last verified: December 20, 2026 · Update cadence: Monthly EIA check + quarterly major utility TOU audit</p>
+
+      <h2>1. Primary Public Data Sources</h2>
+      <ul>
+        <li><strong>U.S. EIA Electric Power Monthly — Table 5.6.A:</strong> Residential electricity average prices by state (September 2026 preliminary release published November 24, 2026; U.S. average 18.17¢/kWh, NV 13.25¢, HI 48.31¢). Source: <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" rel="noopener noreferrer" target="_blank">eia.gov/electricity/monthly</a>.</li>
+        <li><strong>PG&amp;E Residential Rate Schedules (2026):</strong> E-1 Tiered, E-TOU-C, and EV2-A peak/off-peak schedules plus $24/month Base Services Charge effective March–June 2026. Source: <a href="https://www.pge.com/en/account/rate-plans/time-of-use-rate-plans.html" rel="noopener noreferrer" target="_blank">pge.com rate plans</a>.</li>
+        <li><strong>Southern California Edison (SCE) Residential Rate Advisory (Oct 1, 2026):</strong> Tiered, TOU-D-4-9PM, and TOU-D-PRIME peak/off-peak windows and ~$24/month Base Services Charge. Source: <a href="https://www.sce.com/save-money/rates-financing/residential-rate-plans/time-of-use-plans" rel="noopener noreferrer" target="_blank">sce.com TOU plans</a>.</li>
+        <li><strong>DOE / EPA Vehicle Efficiency Reference:</strong> Standard kWh/100 miles ranges for EV sedans, crossovers, cold-weather operation, and electric pickups (<a href="https://www.fueleconomy.gov/" rel="noopener noreferrer" target="_blank">fueleconomy.gov</a>).</li>
+        <li><strong>Thermal Conversion Constant:</strong> 1 U.S. therm = 100,000 BTU = 29.3071 kWh (exact physical unit conversion).</li>
+      </ul>
+
+      <h2>2. Deterministic Mathematical Identities</h2>
+      <div class="formula-box">
+        1. Appliance Monthly kWh = (Watts ÷ 1,000) × (Duty Cycle % ÷ 100) × Hours/Day × Billing Days<br />
+        2. EV Metered Wall kWh   = (Monthly Miles ÷ 100 × kWh/100mi) ÷ (1 − Charging Loss % ÷ 100)<br />
+        3. Flat Monthly Bill     = (Total kWh × Flat $/kWh) + Flat Fixed Charge<br />
+        4. TOU Monthly Bill      = (Peak kWh × Peak $/kWh) + (Off-Peak kWh × Off-Peak $/kWh) + TOU Fixed Charge<br />
+        5. TOU Break-Even Peak % = ((Flat Rate − Off-Peak Rate) + (Flat Fixed − TOU Fixed) ÷ Total kWh) ÷ (Peak − Off-Peak)<br />
+        6. Heat Pump Break-Even COP = (Electricity $/kWh × 29.3071 × Furnace AFUE) ÷ Natural Gas $/therm
+      </div>
+
+      <h2>3. Known Modeling Limitations</h2>
+      <ul>
+        <li>Utility tariffs frequently include tiered baseline allowances, seasonal summer/winter rate switches, demand charges, minimum delivery charges, local taxes, and Net Billing solar export rules. Always verify your exact utility PDF tariff before switching plans.</li>
+        <li>Appliance duty cycles vary by outdoor temperature, insulation, humidity, and thermostat setpoint. Measure a specific outlet with a plug-in watt meter (e.g., Kill A Watt) for exact kWh readings.</li>
+        <li>EV charging efficiency depends on ambient battery temperature, preconditioning, and charger amperage.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 20, 2026</div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+</body>
+</html>

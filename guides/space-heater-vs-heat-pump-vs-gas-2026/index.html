@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Winter Heating Cost: Space Heater vs. Heat Pump vs. Gas Furnace — WattLedger</title>
+  <meta name="description" content="Real December 2026 heating cost math comparing a 1,500W space heater (with realistic duty cycles), heat pump seasonal COP, and natural gas furnace AFUE using U.S. EIA rates." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/guides/space-heater-vs-heat-pump-vs-gas-2026/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "2026 Winter Heating Cost Reality Check: Space Heater vs. Heat Pump vs. Gas Furnace",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "publisher": { "@type": "Organization", "name": "WattLedger" },
+    "description": "Thermodynamic and EIA-backed cost comparison of electric space heaters, heat pumps, and natural gas furnaces in winter 2026."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU vs. Flat Guide</a>
+        <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/" aria-current="page">Winter Heating Guide</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger Home</a> / Guides / Winter Heating Cost Reality Check (2026)</div>
+
+    <article class="content-section" style="margin-top:8px;">
+      <h1>2026 Winter Heating Cost Reality Check: 1,500W Space Heater vs. Heat Pump vs. Natural Gas Furnace</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">Updated December 20, 2026 · Sources: U.S. EIA Electric Power Monthly Table 5.6.A (Sep 2026), EIA Residential Natural Gas Benchmarks</p>
+
+      <p>
+        Every December, homeowners and renters are shocked when one or two portable electric space heaters add $60 to $180 to their monthly bill. Meanwhile, many legacy online calculators still default to <strong>$0.10/kWh</strong>—almost half the <strong>September 2026 U.S. EIA residential average of 18.17¢/kWh</strong>—and assume either 100% continuous draw or ignore central heating alternatives.
+      </p>
+
+      <h2>1. Why Nameplate 1,500W Math Overstates (or Understates) Your Bill</h2>
+      <p>
+        Every portable electric resistance heater—ceramic, oil-filled radiator, infrared, or quartz—converts 100% of electrical input into heat (COP = 1.0). On High (1,500W), continuous operation uses <strong>1.5 kWh per hour</strong>. In practice, a thermostat cycles the heating element on and off once a room warms up:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Region (EIA Sep 2026 Rate)</th>
+              <th>8 hrs/day @ 50% Duty (182 kWh/mo)</th>
+              <th>8 hrs/day @ 100% Continuous (365 kWh/mo)</th>
+              <th>16 hrs/day @ 65% Duty (474 kWh/mo)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nevada (13.25¢/kWh — Lowest)</strong></td>
+              <td class="mono">$24.17 / mo</td>
+              <td class="mono">$48.34 / mo</td>
+              <td class="mono">$62.84 / mo</td>
+            </tr>
+            <tr>
+              <td><strong>U.S. Average (18.17¢/kWh)</strong></td>
+              <td class="mono">$33.14 / mo</td>
+              <td class="mono">$66.28 / mo</td>
+              <td class="mono">$86.17 / mo</td>
+            </tr>
+            <tr>
+              <td><strong>New York (29.17¢/kWh)</strong></td>
+              <td class="mono">$53.21 / mo</td>
+              <td class="mono">$106.41 / mo</td>
+              <td class="mono">$138.34 / mo</td>
+            </tr>
+            <tr>
+              <td><strong>Massachusetts (30.97¢/kWh)</strong></td>
+              <td class="mono">$56.49 / mo</td>
+              <td class="mono">$112.98 / mo</td>
+              <td class="mono">$146.87 / mo</td>
+            </tr>
+            <tr>
+              <td><strong>California (30.86¢/kWh)</strong></td>
+              <td class="mono">$56.29 / mo</td>
+              <td class="mono">$112.58 / mo</td>
+              <td class="mono">$146.35 / mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <em>Safety reminder: Always plug a 1,500W space heater directly into a wall outlet—never an extension cord or power strip—and keep clearances around combustible materials.</em>
+      </p>
+
+      <h2>2. When Does a Heat Pump Beat a Natural Gas Furnace?</h2>
+      <p>
+        Because 1 therm of natural gas contains <strong>29.3071 kWh</strong> of raw thermal energy, you can compute the exact seasonal <strong>Break-Even COP</strong> where a heat pump costs the same per delivered BTU as a gas furnace:
+      </p>
+      <div class="formula-box">
+        Break-Even COP = (Electricity $/kWh × 29.3071 × Furnace AFUE) ÷ Natural Gas $/therm
+      </div>
+      <ul>
+        <li><strong>U.S. Average (18.17¢/kWh, $1.48/therm, 80% AFUE):</strong> Break-even COP = <strong>2.88</strong>. Above COP 2.88, the heat pump wins; in a sub-freezing cold snap where COP dips below 2.5, gas is cheaper.</li>
+        <li><strong>New York (29.17¢/kWh, $1.70/therm, 95% AFUE):</strong> Break-even COP = <strong>4.78</strong>. High electric rates make a high-efficiency gas furnace significantly cheaper per therm than most air-source heat pumps in winter.</li>
+        <li><strong>Nevada (13.25¢/kWh, $1.48/therm, 80% AFUE):</strong> Break-even COP = <strong>2.10</strong>. Almost any modern heat pump beats natural gas across winter temperatures.</li>
+      </ul>
+
+      <h2>Run Your Exact Fuel &amp; Appliance Numbers</h2>
+      <div class="utility-actions" style="border-top:0;padding-top:0;">
+        <a class="btn btn-primary" style="text-decoration:none;" href="/?tab=heating">Open Heat Pump vs. Gas COP Calculator</a>
+        <a class="btn btn-secondary" style="text-decoration:none;" href="/?scenario=winter-space-heater">Open Winter Space Heater Shock Preset</a>
+        <a class="btn btn-secondary" style="text-decoration:none;" href="/?scenario=ma-winter-bill">Open Massachusetts Winter Preset</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 20, 2026</div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+</body>
+</html>

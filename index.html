@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WattLedger — 2026 Whole-Home Electricity, Appliance &amp; EV TOU Cost Simulator</title>
+  <meta name="description" content="Compare flat-rate vs. Time-of-Use (TOU) electric bills for your entire home. Stack appliances with realistic duty cycles, EV AC-to-DC charging losses, and 2026 U.S. EIA rates." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/" />
+  <meta property="og:title" content="WattLedger — 2026 Whole-Home Electricity &amp; EV TOU Cost Simulator" />
+  <meta property="og:description" content="Calculate whether a Time-of-Use plan actually saves money once 4–9 PM peak appliances, duty cycles, fixed charges, and EV charging losses are counted." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "WattLedger Whole-Home Electricity & EV TOU Cost Simulator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free interactive simulator comparing flat-rate vs. Time-of-Use (TOU) residential electric bills across stacked appliances, thermostat duty cycles, EV wall charging losses, and heat pump vs. gas furnace break-even COP using September 2026 U.S. EIA data."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the average U.S. residential electricity rate in late 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "According to the U.S. Energy Information Administration (EIA) Electric Power Monthly Table 5.6.A (September 2026 data, released November 24, 2026), the average U.S. residential electricity price is 18.17 cents per kWh, ranging from 13.25 cents in Nevada to 48.31 cents in Hawaii."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does an EV Time-of-Use (TOU) rate plan sometimes increase a household's total electric bill?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Even if overnight EV charging saves money off-peak, work-from-home air conditioning, space heaters, electric dryers, or cooking during 4–9 PM peak windows can carry rates of 40 to 59 cents per kWh, wiping out EV savings if your total peak share exceeds your tariff's break-even percentage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why should I include thermostat duty cycle for a 1,500W space heater or dehumidifier?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nameplate wattage assumes continuous 100% power draw. Once a room reaches the thermostat or humidistat setpoint, the heating element or compressor cycles off intermittently—often averaging 45% to 65% duty cycle over an 8-hour period."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much extra electricity does EV home charging lose from wall to battery?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Converting grid AC power to battery DC power introduces wall-to-battery charging losses of roughly 10% to 14% on a 240V Level 2 home charger and 15% to 20% on a standard 120V Level 1 outlet. Your utility meter bills the higher wall-drawn kWh."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to simulator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>WattLedger</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/" aria-current="page">Simulator</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU vs. Flat Guide</a>
+        <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">Winter Heating Guide</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero">
+      <h1>Whole-Home Electricity, Appliance &amp; EV Time-of-Use Cost Simulator</h1>
+      <p class="hero-sub">
+        Stop guessing from outdated 10¢/kWh single-device widgets. Stack your actual appliances with realistic thermostat duty cycles, add EV wall-to-battery charging losses, and see whether a Time-of-Use (TOU) rate plan saves or costs you money across your whole bill.
+      </p>
+      <div class="meta-strip">
+        <span>Data baseline: <strong>U.S. EIA Sep 2026 (18.17¢/kWh avg)</strong></span>
+        <span>Verified: <strong>Dec 20, 2026</strong></span>
+        <span>Privacy: <strong>100% local browser calculation · no signup</strong></span>
+      </div>
+    </section>
+
+    <section class="preset-section" aria-label="Quick household presets">
+      <p class="preset-label">Load a realistic 2026 household scenario (1 tap):</p>
+      <div id="preset-buttons" class="preset-row"></div>
+    </section>
+
+    <div class="mode-tabs" role="tablist" aria-label="Calculator tools">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="wholehome">1. Flat vs. TOU Bill</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="heating">2. Heat Pump vs. Gas COP</button>
+    </div>
+
+    <!-- TAB 1: WHOLE HOME SIMULATOR -->
+    <section id="tab-wholehome" role="tabpanel">
+      <div class="sim-grid">
+        <!-- Left column: Inputs -->
+        <div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Step 1: Electricity Rate Plans (All-In Supply + Delivery)</h2>
+              <p class="panel-hint">Enter your total $/kWh including delivery &amp; transmission</p>
+            </div>
+
+            <div class="field" style="margin-bottom:12px;">
+              <label for="tariff-preset">Utility / State Reference Preset (2026 verified)</label>
+              <select id="tariff-preset"></select>
+              <small id="tariff-source-note">Select a preset or type your exact utility bill numbers below.</small>
+            </div>
+
+            <div class="field-grid cols-2">
+              <div class="field">
+                <label for="flat-cents">Flat / Tiered Rate (¢/kWh)</label>
+                <input id="flat-cents" type="number" min="0" max="200" step="0.01" />
+                <small>All-in cents per kWh (e.g. 18.17)</small>
+              </div>
+              <div class="field">
+                <label for="flat-fixed">Flat Plan Fixed Charge ($/mo)</label>
+                <input id="flat-fixed" type="number" min="0" max="500" step="0.5" />
+                <small>Customer / Base Services Charge</small>
+              </div>
+              <div class="field">
+                <label for="tou-peak-cents">TOU Peak Rate (¢/kWh)</label>
+                <input id="tou-peak-cents" type="number" min="0" max="250" step="0.01" />
+                <small>e.g. 4–9 PM high-cost window</small>
+              </div>
+              <div class="field">
+                <label for="tou-offpeak-cents">TOU Off-Peak Rate (¢/kWh)</label>
+                <input id="tou-offpeak-cents" type="number" min="0" max="200" step="0.01" />
+                <small>Overnight / midday low-cost rate</small>
+              </div>
+              <div class="field">
+                <label for="tou-fixed">TOU Fixed Charge ($/mo)</label>
+                <input id="tou-fixed" type="number" min="0" max="500" step="0.5" />
+                <small>PG&amp;E / SCE 2026 Base Charge: ~$24</small>
+              </div>
+              <div class="field">
+                <label for="billing-days">Billing Days / Month</label>
+                <input id="billing-days" type="number" min="1" max="366" step="0.1" />
+                <small>30.4 avg month (365 ÷ 12)</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Step 2: Stacked Household Appliances</h2>
+              <p class="panel-hint">Duty Cycle adjusts for thermostat/compressor cycling</p>
+            </div>
+
+            <div id="loads-container" class="load-list"></div>
+
+            <div class="add-load-bar">
+              <label for="add-appliance-select" class="skip-link">Select appliance to add</label>
+              <select id="add-appliance-select"></select>
+              <button id="btn-add-load" type="button" class="btn btn-primary">+ Add Load</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="toggle-row" style="width:100%">
+                <h2 class="panel-title">Step 3: Home EV Charging (With Wall Losses)</h2>
+                <label class="checkbox-label">
+                  <input id="ev-enabled" type="checkbox" checked />
+                  Include EV
+                </label>
+              </div>
+            </div>
+
+            <div id="ev-fields">
+              <div class="field-grid cols-2" style="margin-bottom:12px;">
+                <div class="field">
+                  <label for="ev-preset-select">Vehicle Efficiency Preset</label>
+                  <select id="ev-preset-select"></select>
+                </div>
+                <div class="field">
+                  <label for="ev-charger-level">Home Charger Type (AC→DC Loss)</label>
+                  <select id="ev-charger-level">
+                    <option value="">Keep custom loss %</option>
+                    <option value="12">Level 2 (240V) — 12% typical loss</option>
+                    <option value="17">Level 1 (120V outlet) — 17% typical loss</option>
+                    <option value="10">High-Efficiency L2 (48A) — 10% loss</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-grid cols-3">
+                <div class="field">
+                  <label for="ev-miles">Monthly Miles Driven</label>
+                  <input id="ev-miles" type="number" min="0" max="20000" step="50" />
+                </div>
+                <div class="field">
+                  <label for="ev-efficiency">EV Use (kWh / 100 mi)</label>
+                  <input id="ev-efficiency" type="number" min="10" max="120" step="1" />
+                </div>
+                <div class="field">
+                  <label for="ev-loss">Charging Loss (%)</label>
+                  <input id="ev-loss" type="number" min="0" max="45" step="1" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <div class="toggle-row">
+                  <label for="ev-offpeak">Share of EV Charging Done Off-Peak</label>
+                  <strong id="ev-offpeak-readout" class="mono">95% Off-Peak</strong>
+                </div>
+                <input id="ev-offpeak" type="range" min="0" max="100" step="5" value="95" />
+                <small>Scheduled overnight (12 AM–6 AM) or winter midday super off-peak avoids peak rates.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Live Verdict & Breakdown -->
+        <div class="results-col">
+          <div class="panel">
+            <div id="sim-errors" class="alert alert-error hidden" role="alert"></div>
+            <div id="sim-warnings" class="alert alert-warn hidden" role="status"></div>
+
+            <div id="verdict-box" class="verdict-box tou">
+              <p id="verdict-kicker" class="verdict-kicker">Calculation Result</p>
+              <h2 id="verdict-headline" class="verdict-headline">—</h2>
+              <p id="verdict-sub" class="verdict-sub">—</p>
+            </div>
+
+            <div class="compare-cards">
+              <div id="flat-card" class="plan-card">
+                <div class="plan-card-label">Plan A: Flat / Standard</div>
+                <div id="flat-monthly-out" class="plan-card-price mono">$0.00</div>
+                <div id="flat-meta-out" class="plan-card-meta">—</div>
+              </div>
+              <div id="tou-card" class="plan-card">
+                <div class="plan-card-label">Plan B: Time-of-Use (TOU)</div>
+                <div id="tou-monthly-out" class="plan-card-price mono">$0.00</div>
+                <div id="tou-meta-out" class="plan-card-meta">—</div>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-cell">
+                <span>Monthly Usage</span>
+                <strong id="kpi-kwh" class="mono">0 kWh</strong>
+              </div>
+              <div class="kpi-cell">
+                <span>Your Peak Share</span>
+                <strong id="kpi-peak-share" class="mono">0%</strong>
+              </div>
+              <div class="kpi-cell">
+                <span>TOU Break-Even</span>
+                <strong id="kpi-breakeven" class="mono">—</strong>
+              </div>
+            </div>
+
+            <h3 style="margin:6px 0 6px;font-size:0.95rem;">Monthly Cost Breakdown by Load</h3>
+            <div id="breakdown-list" class="breakdown-list"></div>
+
+            <div id="shift-tip" class="action-tip"></div>
+
+            <div class="utility-actions">
+              <button id="btn-save-profile" type="button" class="btn btn-primary">Save Home Profile</button>
+              <button id="btn-copy-link" type="button" class="btn btn-secondary">Copy Shareable Link</button>
+              <button id="btn-reset" type="button" class="btn btn-secondary">Reset</button>
+            </div>
+            <div id="action-toast" class="status-toast" aria-live="polite"></div>
+
+            <div style="margin-top:10px;">
+              <span class="preset-label" style="display:block;margin-bottom:4px;">Saved in This Browser:</span>
+              <div id="saved-profiles-list" class="saved-profiles"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HEATING & HEAT PUMP BREAK-EVEN COP -->
+    <section id="tab-heating" class="hidden" role="tabpanel">
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Winter Heating Cost &amp; Heat Pump Break-Even COP</h2>
+            <p class="panel-hint">Equal delivered heat comparison (1 therm = 29.307 kWh thermal)</p>
+          </div>
+          <div class="field-grid cols-2">
+            <div class="field">
+              <label for="heat-elec-cents">Electricity Rate (¢/kWh all-in)</label>
+              <input id="heat-elec-cents" type="number" min="0.1" max="250" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="heat-gas-therm">Natural Gas Rate ($ / therm)</label>
+              <input id="heat-gas-therm" type="number" min="0.01" max="20" step="0.05" />
+              <small>EIA U.S. residential reference: ~$1.48/therm</small>
+            </div>
+            <div class="field">
+              <label for="heat-afue">Gas Furnace Efficiency (AFUE %)</label>
+              <input id="heat-afue" type="number" min="50" max="99" step="1" />
+              <small>Standard 80% · Condensing 95%</small>
+            </div>
+            <div class="field">
+              <label for="heat-cop">Your Heat Pump Seasonal COP</label>
+              <input id="heat-cop" type="number" min="1.0" max="6.5" step="0.1" />
+              <small>Mild winter ~3.0–3.5 · Cold snap ~1.8–2.5</small>
+            </div>
+            <div class="field">
+              <label for="heat-therms">Monthly Useful Heat Needed (therms)</label>
+              <input id="heat-therms" type="number" min="1" max="1000" step="5" />
+              <small>60 therms ≈ 1,758 kWh of delivered heat</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="heat-errors" class="alert alert-error hidden" role="alert"></div>
+          <div id="heat-results">
+            <div class="verdict-box tou">
+              <p class="verdict-kicker">Break-Even Heat Pump COP vs. Gas</p>
+              <h2 id="heat-breakeven-cop" class="verdict-headline mono">—</h2>
+              <p id="heat-verdict-text" class="verdict-sub">—</p>
+            </div>
+            <div class="field-grid cols-3">
+              <div class="plan-card">
+                <div class="plan-card-label">1,500W Space Heater (COP 1.0)</div>
+                <div id="heat-space-cost" class="plan-card-price mono">$0.00</div>
+                <div id="heat-space-meta" class="plan-card-meta">—</div>
+              </div>
+              <div class="plan-card">
+                <div class="plan-card-label">Heat Pump</div>
+                <div id="heat-pump-cost" class="plan-card-price mono">$0.00</div>
+                <div id="heat-pump-meta" class="plan-card-meta">—</div>
+              </div>
+              <div class="plan-card">
+                <div class="plan-card-label">Natural Gas Furnace</div>
+                <div id="heat-gas-cost" class="plan-card-price mono">$0.00</div>
+                <div id="heat-gas-meta" class="plan-card-meta">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EIA STATE BENCHMARK TABLE -->
+    <section class="content-section" aria-labelledby="eia-heading">
+      <h2 id="eia-heading">Verified September 2026 U.S. Residential Electricity Rates (EIA Snapshot)</h2>
+      <p>
+        Across the United States, residential electricity prices vary by more than <strong>3.6×</strong>—from <strong>13.25¢/kWh in Nevada</strong> to <strong>48.31¢/kWh in Hawaii</strong>, with a national average of <strong>18.17¢/kWh</strong> (source: U.S. EIA Electric Power Monthly Table 5.6.A, September 2026 preliminary release on November 24, 2026). Click <strong>Use Rate</strong> on any row to apply that state's baseline directly to the simulator above.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State / Benchmark</th>
+              <th>All-In Rate</th>
+              <th>900 kWh Bill Est.</th>
+              <th>1,500W Heater (8h/d @ 55%)</th>
+              <th>National Standing</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="eia-table-body"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);">
+        Note: EIA residential prices are all-in sales-weighted averages (supply + delivery + customer fees spread per kWh). Your actual utility tariff may separate fixed Base Services Charges (such as PG&amp;E and SCE's ~$24/month charge in 2026) from per-kWh tiers.
+      </p>
+    </section>
+
+    <!-- IN-DEPTH GUIDES -->
+    <section class="content-section" aria-labelledby="guides-heading">
+      <h2 id="guides-heading">2026 Practical Electricity &amp; Heating Guides</h2>
+      <p>Read worked cent-by-cent breakdowns with pre-filled scenarios you can adjust to match your exact utility bill:</p>
+      <div class="guide-cards">
+        <a class="guide-card" href="/guides/tou-vs-flat-rate-ev-wfh-2026/">
+          <strong>Is a Time-of-Use (TOU) Plan Actually Cheaper With an EV If You Work From Home?</strong>
+          <p>Worked 2026 PG&amp;E EV2-A and SCE TOU-D-PRIME scenarios showing the exact peak-hour threshold where daytime HVAC erases overnight EV savings.</p>
+        </a>
+        <a class="guide-card" href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">
+          <strong>2026 Winter Heating Cost Reality Check: Space Heater vs. Heat Pump vs. Gas Furnace</strong>
+          <p>Why nameplate 1,500W math misleads renters, how thermostat duty cycles change bills, and the exact break-even COP formula by state.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY & LIMITATIONS -->
+    <section class="content-section" aria-labelledby="math-heading">
+      <h2 id="math-heading">How WattLedger Calculates Your Bill (Formulas &amp; Limitations)</h2>
+      <p>Every number on this page is computed deterministically in your browser using standard electrical engineering and thermodynamic identities:</p>
+      <div class="formula-box">
+        Appliance Monthly kWh = (Watts ÷ 1,000) × (Duty Cycle % ÷ 100) × Daily Hours × Billing Days<br />
+        EV Metered Wall kWh   = (Monthly Miles ÷ 100 × kWh/100mi) ÷ (1 − Charging Loss % ÷ 100)<br />
+        TOU Break-Even Peak % = (Flat Rate − TOU Off-Peak + (Flat Fixed − TOU Fixed) ÷ Total kWh) ÷ (TOU Peak − TOU Off-Peak)<br />
+        Break-Even Heat Pump COP = (Electricity $/kWh × 29.3071 × Furnace AFUE) ÷ Natural Gas $/therm
+      </div>
+      <h3>Important Limitations to Know Before Switching Rate Plans</h3>
+      <ul>
+        <li><strong>Two-period TOU simplification:</strong> Some utilities use three windows (Peak, Partial-Peak, Super Off-Peak) or seasonal summer/winter splits. Enter your blended off-peak rate or run winter and summer scenarios separately.</li>
+        <li><strong>Tiered baseline allowances:</strong> Plans like PG&amp;E E-TOU-C or SCE TOU-D-4-9PM apply a baseline credit (e.g., 8.1¢–9.1¢/kWh up to your regional baseline allocation). Check your latest PDF bill to confirm your marginal rate.</li>
+        <li><strong>Taxes, riders &amp; minimum bills:</strong> Local municipal utility taxes, fuel adjustment clauses, and net-metering solar export credits are not automatically added unless included in your entered all-in ¢/kWh.</li>
+      </ul>
+      <p>See full citations and verification logs on our <a href="/methodology/">Methodology &amp; Official Data Sources</a> page.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="content-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>What is the average U.S. residential electricity rate in late 2026?</summary>
+        <p>Per U.S. EIA Electric Power Monthly Table 5.6.A (September 2026 preliminary data released November 24, 2026), the average U.S. residential rate is 18.17¢/kWh. State averages range from 13.25¢/kWh in Nevada to 48.31¢/kWh in Hawaii.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I find my real all-in ¢/kWh on my utility bill?</summary>
+        <p>Take your total electric bill dollars, subtract fixed monthly customer charges (and separate gas charges if combined), and divide by the total kWh consumed during the billing period. Using only the "supply" line underestimates real cost by 30%–65% in states with high delivery fees.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why is my 1,500W space heater costing less (or more) than $0.27/hour?</summary>
+        <p>At 18.17¢/kWh, a 1,500W heater draws 1.5 kWh per continuous hour ($0.27/hr). However, if the built-in thermostat cycles off half the time (50% duty cycle), actual hourly cost drops to ~$0.14/hr. Conversely, in California or Massachusetts (~31¢/kWh) at continuous draw in a drafty room, it reaches ~$0.46/hr.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does WattLedger store or transmit my household electricity data?</summary>
+        <p>No. All calculations run strictly inside your browser. Saved profiles stay in your browser's local storage, and shared links only encode numeric rate/wattage settings in the URL hash.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>WattLedger</strong> — Independent Residential Energy &amp; Tariff Simulator<br />
+        <span>Data verified Dec 20, 2026 · Estimates are for educational comparison only; confirm rates with your utility.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/methodology/">Methodology &amp; Sources</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

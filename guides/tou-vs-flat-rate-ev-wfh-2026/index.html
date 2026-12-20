@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is Time-of-Use (TOU) Cheaper With an EV If You Work From Home? (2026 Math) — WattLedger</title>
+  <meta name="description" content="Worked 2026 PG&E EV2-A and SCE TOU-D-PRIME math showing when work-from-home 4–9 PM peak loads erase overnight EV charging savings, plus break-even thresholds." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/guides/tou-vs-flat-rate-ev-wfh-2026/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Is a Time-of-Use (TOU) Plan Actually Cheaper With an EV If You Work From Home? (2026 Math)",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "publisher": { "@type": "Organization", "name": "WattLedger" },
+    "description": "Worked 2026 utility bill scenarios for PG&E EV2-A, SCE TOU-D-PRIME, and U.S. average TOU tariffs accounting for EV charging losses and 4–9 PM peak household appliances."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/" aria-current="page">TOU vs. Flat Guide</a>
+        <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">Winter Heating Guide</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger Home</a> / Guides / TOU vs. Flat Rate With EV (2026)</div>
+
+    <article class="content-section" style="margin-top:8px;">
+      <h1>Is a Time-of-Use (TOU) Plan Actually Cheaper With an EV If You Work From Home? (2026 Math)</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">Updated December 20, 2026 · Sources: PG&amp;E 2026 EV2-A / E-1 Schedules, SCE Oct 1, 2026 TOU-D-PRIME Advisory, U.S. EIA Sep 2026 Table 5.6.A</p>
+
+      <p>
+        Electric utilities aggressively advertise EV Time-of-Use (TOU) rate plans by highlighting steep overnight discounts—such as <strong>22.56¢/kWh off-peak on PG&amp;E EV2-A</strong> or <strong>24¢/kWh winter midday super off-peak on SCE TOU-D-PRIME</strong>. Yet thousands of work-from-home (WFH) EV drivers discover an unpleasant surprise on their first bill: when heating, air conditioning, cooking, and laundry overlap with the <strong>4–9 PM peak window (41¢ to 59¢/kWh)</strong>, the rest of the house can erase every dollar saved in the garage.
+      </p>
+
+      <h2>The Break-Even Peak Share Rule</h2>
+      <p>
+        Whether TOU beats a standard flat or tiered plan comes down to one exact threshold—the maximum percentage of your <em>total monthly kWh</em> (home + EV combined) that can fall inside peak hours before TOU becomes more expensive:
+      </p>
+      <div class="formula-box">
+        Break-Even Peak Share (%) = (Flat Rate − TOU Off-Peak Rate) ÷ (TOU Peak Rate − TOU Off-Peak Rate) × 100
+      </div>
+      <p>
+        <em>(When both plans share the same fixed monthly charge—such as California's ~$24/month Base Services Charge introduced in 2026—fixed charges cancel out in the comparison.)</em>
+      </p>
+
+      <h2>Worked 2026 Utility Comparisons</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>2026 Utility Scenario</th>
+              <th>Flat / Reference Rate</th>
+              <th>TOU Off-Peak / Peak</th>
+              <th>Break-Even Peak Share</th>
+              <th>What It Means for WFH Homes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PG&amp;E EV2-A (Winter, eff. Jun 2026)</strong></td>
+              <td class="mono">32.60¢ (E-1 base)</td>
+              <td class="mono">22.56¢ / 41.10¢</td>
+              <td class="mono"><strong>54.2%</strong></td>
+              <td>Easy to win in winter if EV charges 12am–3pm and HVAC pre-heats before 4pm.</td>
+            </tr>
+            <tr>
+              <td><strong>PG&amp;E EV2-A (Summer, eff. Jun 2026)</strong></td>
+              <td class="mono">40.70¢ (E-1 Tier 2)</td>
+              <td class="mono">22.56¢ / 53.81¢</td>
+              <td class="mono"><strong>58.0%</strong></td>
+              <td>High summer Tier-2 rates make EV2-A strong—unless AC runs mostly 4–9pm.</td>
+            </tr>
+            <tr>
+              <td><strong>SCE TOU-D-PRIME (Winter, eff. Oct 2026)</strong></td>
+              <td class="mono">34.50¢ (SCE avg)</td>
+              <td class="mono">27.00¢ / 55.00¢</td>
+              <td class="mono"><strong>26.8%</strong></td>
+              <td>Tight margin! Running central heat/dryer at 5–8pm easily pushes peak share past 27%.</td>
+            </tr>
+            <tr>
+              <td><strong>U.S. Average Illustrative TOU</strong></td>
+              <td class="mono">18.17¢ (EIA Sep 2026)</td>
+              <td class="mono">11.00¢ / 28.00¢</td>
+              <td class="mono"><strong>42.2%</strong></td>
+              <td>Favorable if EV + laundry + dishwasher shift outside the 4–9pm window.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Don't Forget EV Wall-to-Battery Charging Losses (12%–17%)</h2>
+      <p>
+        Many drivers multiply `1,000 miles × 0.29 kWh/mile = 290 kWh` and wonder why their electric bill jumped by 330–350 kWh. Your utility meter measures AC energy drawn from the wall, not DC energy stored in the battery pack. On a standard 240V Level 2 charger (typical ~12% AC-to-DC loss), delivering 290 kWh to the battery requires <strong>329.5 kWh at the meter</strong>. On a 120V Level 1 wall outlet (~17% loss), the same miles draw <strong>349.4 kWh</strong>.
+      </p>
+
+      <h2>Test Your Own Home Loads Right Now</h2>
+      <p>Use one of the pre-filled 2026 scenarios below and edit your exact appliances, miles driven, and utility numbers:</p>
+      <div class="utility-actions" style="border-top:0;padding-top:0;">
+        <a class="btn btn-primary" style="text-decoration:none;" href="/?scenario=pge-wfh-ev">Open PG&amp;E EV2-A WFH Scenario</a>
+        <a class="btn btn-secondary" style="text-decoration:none;" href="/?scenario=sce-prime-ev">Open SCE TOU-D-PRIME Scenario</a>
+        <a class="btn btn-secondary" style="text-decoration:none;" href="/?scenario=nv-low-ev">Open Nevada Low-Rate EV Scenario</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 20, 2026</div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+</body>
+</html>
