@@ -7,9 +7,14 @@
   <title>WattLedger — 2026 Whole-Home Electricity, Appliance &amp; EV TOU Cost Simulator</title>
   <meta name="description" content="Compare flat-rate vs. Time-of-Use (TOU) electric bills for your entire home. Stack appliances with realistic duty cycles, EV AC-to-DC charging losses, and 2026 U.S. EIA rates." />
   <link rel="canonical" href="https://suyoi-prog.github.io/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/" />
   <meta property="og:title" content="WattLedger — 2026 Whole-Home Electricity &amp; EV TOU Cost Simulator" />
   <meta property="og:description" content="Calculate whether a Time-of-Use plan actually saves money once 4–9 PM peak appliances, duty cycles, fixed charges, and EV charging losses are counted." />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="WattLedger — 2026 Whole-Home Electricity &amp; EV TOU Cost Simulator" />
+  <meta name="twitter:description" content="Compare flat-rate vs. TOU electric bills, EV charging losses, and heat pump vs. gas break-even COP with verified 2026 EIA rates." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="stylesheet" href="/css/styles.css" />
@@ -276,7 +281,8 @@
 
             <div class="utility-actions">
               <button id="btn-save-profile" type="button" class="btn btn-primary">Save Home Profile</button>
-              <button id="btn-copy-link" type="button" class="btn btn-secondary">Copy Shareable Link</button>
+              <button id="btn-copy-summary" type="button" class="btn btn-secondary">Copy Forum Summary</button>
+              <button id="btn-copy-link" type="button" class="btn btn-secondary">Copy Link</button>
               <button id="btn-reset" type="button" class="btn btn-secondary">Reset</button>
             </div>
             <div id="action-toast" class="status-toast" aria-live="polite"></div>
@@ -351,6 +357,11 @@
                 <div id="heat-gas-meta" class="plan-card-meta">—</div>
               </div>
             </div>
+            <div class="utility-actions">
+              <button id="btn-heat-copy-summary" type="button" class="btn btn-primary">Copy Forum Summary</button>
+              <button id="btn-heat-copy-link" type="button" class="btn btn-secondary">Copy Heating Link</button>
+            </div>
+            <div id="heat-action-toast" class="status-toast" aria-live="polite"></div>
           </div>
         </div>
       </div>

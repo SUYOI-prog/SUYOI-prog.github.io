@@ -406,3 +406,94 @@ export function decodeStateFromHash(hashString) {
     return null;
   }
 }
+
+/**
+ * Serialize/deserialize non-sensitive heating inputs for shareable ?tab=heating URLs.
+ */
+export function encodeHeatingToQuery(h) {
+  const params = new URLSearchParams({
+    tab: "heating",
+    elec: String(Number(h.electricityCentsPerKwh)),
+    gas: String(Number(h.naturalGasDollarsPerTherm)),
+    afue: String(Number(h.furnaceAfuePct)),
+    cop: String(Number(h.heatPumpCop)),
+    therms: String(Number(h.monthlyUsefulTherms))
+  });
+  return "?" + params.toString();
+}
+
+export function decodeHeatingFromQuery(searchString) {
+  if (!searchString) return null;
+  try {
+    const params = new URLSearchParams(searchString);
+    if (params.get("tab") !== "heating") return null;
+    const elec = Number(params.get("elec"));
+    const gas = Number(params.get("gas"));
+    const afue = Number(params.get("afue"));
+    const cop = Number(params.get("cop"));
+    const therms = Number(params.get("therms"));
+    if ([elec, gas, afue, cop, therms].some((n) => !Number.isFinite(n) || n <= 0)) {
+      return null;
+    }
+    return {
+      electricityCentsPerKwh: elec,
+      naturalGasDollarsPerTherm: gas,
+      furnaceAfuePct: afue,
+      heatPumpCop: cop,
+      monthlyUsefulTherms: therms
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Generate a concise, honest plain-text/Markdown summary for Reddit or forum discussions.
+ */
+export function formatWholeHomeSummary(input, res, shareUrl = "https://suyoi-prog.github.io/") {
+  if (!res || !res.ok) return "";
+  const t = res.totals;
+  const verdictLine =
+    res.verdict === "tou_cheaper"
+      ? `TOU saves $${t.monthlySavingsOnTou.toFixed(2)}/mo ($${t.annualSavingsOnTou.toFixed(2)}/yr)`
+      : res.verdict === "flat_cheaper"
+        ? `Flat Rate saves $${Math.abs(t.monthlySavingsOnTou).toFixed(2)}/mo ($${Math.abs(t.annualSavingsOnTou).toFixed(2)}/yr)`
+        : "Flat Rate and TOU are virtually tied (within $0.50/mo)";
+  const beLine =
+    t.breakEvenPeakSharePct === null
+      ? "N/A"
+      : `${Math.max(0, Math.min(100, t.breakEvenPeakSharePct)).toFixed(1)}% peak kWh`;
+  const topLine = res.topCulprit
+    ? `- #1 Load Driver: ${res.topCulprit.name} (${res.topCulprit.monthlyKwh.toFixed(0)} kWh/mo)`
+    : "";
+  return [
+    `**Whole-Home Flat vs. TOU Bill Breakdown (${t.totalKwh.toFixed(0)} kWh/mo)**`,
+    `- Verdict: ${verdictLine}`,
+    `- Flat Plan (${Number(input.flatCents).toFixed(2)}¢/kWh + $${Number(input.flatFixedMonthly).toFixed(2)} fixed): $${t.flatTotalMonthly.toFixed(2)}/mo`,
+    `- TOU Plan (${Number(input.touPeakCents).toFixed(2)}¢ peak / ${Number(input.touOffPeakCents).toFixed(2)}¢ off-peak + $${Number(input.touFixedMonthly).toFixed(2)} fixed): $${t.touTotalMonthly.toFixed(2)}/mo`,
+    `- Peak Share: ${t.currentPeakSharePct.toFixed(1)}% (TOU break-even threshold: <= ${beLine})`,
+    topLine,
+    `Calculated with WattLedger: ${shareUrl}`
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+export function formatHeatingSummary(input, res, shareUrl = "https://suyoi-prog.github.io/?tab=heating") {
+  if (!res || !res.ok) return "";
+  const winnerLine =
+    res.winner === "heat_pump"
+      ? `Heat Pump (COP ${res.heatPump.cop.toFixed(1)}) beats Gas by $${res.heatPump.savingsVsGas.toFixed(2)}/mo`
+      : res.winner === "gas_furnace"
+        ? `Gas Furnace (${res.gasFurnace.afuePct}% AFUE) beats Heat Pump by $${Math.abs(res.heatPump.savingsVsGas).toFixed(2)}/mo`
+        : "Heat Pump and Gas Furnace are virtually tied";
+  return [
+    `**Heating Cost & Break-Even COP (${Number(input.monthlyUsefulTherms)} useful therms/mo)**`,
+    `- Rates: ${Number(input.electricityCentsPerKwh).toFixed(2)}¢/kWh electric vs. $${Number(input.naturalGasDollarsPerTherm).toFixed(2)}/therm gas (${res.gasFurnace.afuePct}% AFUE)`,
+    `- Break-Even Heat Pump COP vs. Gas: **${res.breakEvenCop.toFixed(2)}**`,
+    `- Verdict: ${winnerLine}`,
+    `- Monthly Cost: Heat Pump $${res.heatPump.monthlyCost.toFixed(2)} (${res.heatPump.kwh.toFixed(0)} kWh) | Gas Furnace $${res.gasFurnace.monthlyCost.toFixed(2)} (${res.gasFurnace.inputTherms.toFixed(1)} input therms) | Space Heater COP 1.0 $${res.spaceHeater.monthlyCost.toFixed(2)}`,
+    `Calculated with WattLedger: ${shareUrl}`
+  ].join("\n");
+}
+

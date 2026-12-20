@@ -41,6 +41,8 @@ export function trackEvent(eventName, category = "simulator") {
     "heating_calculated",
     "profile_saved",
     "share_copied",
+    "summary_copied",
+    "heating_share_copied",
     "calc_error"
   ]);
   if (!allowed.has(eventName)) return;

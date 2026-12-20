@@ -9,7 +9,11 @@ import {
   simulateWholeHome,
   calculateHeatingComparison,
   encodeStateToHash,
-  decodeStateFromHash
+  decodeStateFromHash,
+  encodeHeatingToQuery,
+  decodeHeatingFromQuery,
+  formatWholeHomeSummary,
+  formatHeatingSummary
 } from "./calculator.js";
 import { trackEvent } from "./telemetry.js";
 
@@ -413,7 +417,11 @@ function init() {
     loadScenario("pge-wfh-ev", false);
   }
 
-  // Initialize heating comparison inputs
+  // Initialize heating comparison inputs (restore shared ?tab=heating&... query if present)
+  const sharedHeating = decodeHeatingFromQuery(window.location.search);
+  if (sharedHeating) {
+    Object.assign(heatingState, sharedHeating);
+  }
   $("heat-elec-cents").value = heatingState.electricityCentsPerKwh;
   $("heat-gas-therm").value = heatingState.naturalGasDollarsPerTherm;
   $("heat-afue").value = heatingState.furnaceAfuePct;
@@ -552,7 +560,7 @@ function init() {
     recalculateAndRender();
   });
 
-  // Save profile / Share URL / Reset
+  // Save profile / Share URL / Copy Forum Summary / Reset
   $("btn-save-profile").addEventListener("click", () => {
     try {
       const profiles = getSavedProfiles();
@@ -583,6 +591,27 @@ function init() {
       profiles.splice(Number(delBtn.dataset.deleteProfile), 1);
       window.localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
       renderSavedProfiles();
+    }
+  });
+
+  $("btn-copy-summary").addEventListener("click", async () => {
+    const res = simulateWholeHome(state);
+    if (!res.ok) {
+      showToast("Fix input errors before copying a summary.");
+      return;
+    }
+    const shareUrl = `https://suyoi-prog.github.io/${encodeStateToHash(state)}`;
+    const text = formatWholeHomeSummary(state, res, shareUrl);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        showToast("Forum / Reddit breakdown copied to clipboard.");
+      } else {
+        showToast("Summary generated — clipboard API unavailable in this browser.");
+      }
+      trackEvent("summary_copied", "wholehome");
+    } catch {
+      showToast("Summary ready — clipboard permission blocked by browser.");
     }
   });
 
@@ -631,6 +660,16 @@ function init() {
   });
 
   // Heating tab inputs
+  function showHeatToast(msg) {
+    const el = $("heat-action-toast");
+    if (!el) return;
+    el.textContent = msg;
+    window.clearTimeout(showHeatToast._t);
+    showHeatToast._t = window.setTimeout(() => {
+      el.textContent = "";
+    }, 4000);
+  }
+
   [
     ["heat-elec-cents", "electricityCentsPerKwh"],
     ["heat-gas-therm", "naturalGasDollarsPerTherm"],
@@ -645,8 +684,49 @@ function init() {
     });
   });
 
+  $("btn-heat-copy-summary").addEventListener("click", async () => {
+    const res = calculateHeatingComparison(heatingState);
+    if (!res.ok) {
+      showHeatToast("Fix heating input errors before copying a summary.");
+      return;
+    }
+    const shareUrl = `https://suyoi-prog.github.io/${encodeHeatingToQuery(heatingState)}`;
+    const text = formatHeatingSummary(heatingState, res, shareUrl);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        showHeatToast("Heat Pump vs. Gas breakdown copied for Reddit / forums.");
+      } else {
+        showHeatToast("Breakdown generated — clipboard API unavailable in this browser.");
+      }
+      trackEvent("summary_copied", "heating");
+    } catch {
+      showHeatToast("Breakdown ready — clipboard permission blocked by browser.");
+    }
+  });
+
+  $("btn-heat-copy-link").addEventListener("click", async () => {
+    const q = encodeHeatingToQuery(heatingState);
+    const shareUrl = `${window.location.origin}${window.location.pathname}${q}`;
+    window.history.replaceState(null, "", q);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        showHeatToast("Shareable heating comparison link copied to clipboard.");
+      } else {
+        showHeatToast("Heating link updated in address bar — copy from your browser URL.");
+      }
+      trackEvent("heating_share_copied", "heating_query");
+    } catch {
+      showHeatToast("Heating link updated in address bar — copy from your browser URL.");
+    }
+  });
+
   if (params.get("tab") === "heating") {
     document.querySelector('[data-tab="heating"]')?.click();
+    if (sharedHeating) {
+      showHeatToast("Loaded shared heating comparison from URL.");
+    }
   }
 }
 
