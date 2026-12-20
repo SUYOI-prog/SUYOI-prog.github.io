@@ -15,7 +15,7 @@ import {
   formatWholeHomeSummary,
   formatHeatingSummary
 } from "./calculator.js";
-import { trackEvent } from "./telemetry.js";
+import { initAnonymousAnalytics, trackEvent } from "./telemetry.js";
 
 const PROFILES_KEY = "wattledger_saved_profiles_v1";
 
@@ -379,6 +379,7 @@ function initNav() {
 
 function init() {
   initNav();
+  initAnonymousAnalytics();
   trackEvent("page_view", "home");
 
   // Populate dropdowns
