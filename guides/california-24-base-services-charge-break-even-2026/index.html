@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 California $24.15 Base Services Charge Break-Even Calculator: PG&amp;E, SCE &amp; SDG&amp;E — WattLedger</title>
+  <meta name="description" content="Calculate your exact break-even kWh for California's $24.15/mo Base Services Charge (CPUC D.24-05-028) across PG&amp;E E-TOU-C, EV2-A, E-ELEC, SCE, SDG&amp;E, CARE/FERA, and rooftop solar floors." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/guides/california-24-base-services-charge-break-even-2026/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/guides/california-24-base-services-charge-break-even-2026/" />
+  <meta property="og:title" content="2026 California $24.15 Base Services Charge Break-Even Calculator &amp; Math" />
+  <meta property="og:description" content="Low-usage condos pay +$11.65/mo more, EV/heat-pump homes save -$25.85/mo, and rooftop solar faces a $289.80/yr non-bypassable floor." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2026 California $24.15 Base Services Charge Break-Even Calculator" />
+  <meta name="twitter:description" content="Verified CPUC D.24-05-028 fixed charge break-even math for PG&amp;E, SCE, and SDG&amp;E households, EV drivers, and solar owners." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "2026 California $24.15 Base Services Charge Break-Even Calculator: PG&E, SCE & SDG&E",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "author": { "@type": "Person", "name": "Seungyong Kim" },
+    "publisher": { "@type": "Organization", "name": "WattLedger" },
+    "description": "Interactive calculator and worked 2026 break-even math for California's AB 205 / CPUC D.24-05-028 Base Services Charge ($24.15 standard, $12.08 FERA, $6.00 CARE) across PG&E, SCE, and SDG&E."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "California Rates", "item": "https://suyoi-prog.github.io/states/california/" },
+      { "@type": "ListItem", "position": 3, "name": "CA $24.15 Base Charge Break-Even", "item": "https://suyoi-prog.github.io/guides/california-24-base-services-charge-break-even-2026/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the break-even kWh for California's $24.15 Base Services Charge?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a standard PG&E plan without a prior additive fixed charge (E-TOU-C, E-TOU-D, or EV2-A), break-even sits around 483 to 514 kWh/month assuming an estimated 4.7¢–5.0¢/kWh delivery reduction. On PG&E E-ELEC (which already carried a $15/mo fixed charge), break-even drops to 183–195 kWh/month."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can rooftop solar export credits offset the $24.15 monthly Base Services Charge?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Under PG&E, SCE, and SDG&E rules implementing CPUC Decision D.24-05-028, the Base Services Charge is non-bypassable—export credits cannot erase it, creating a $289.80/year baseline connection floor on standard tiers before taxes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much is the Base Services Charge for CARE and FERA customers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CARE (Tier 1) households pay $6.00/month ($72/year) and FERA/DRAH (Tier 2) households pay $12.08/month ($144.96/year), while still receiving the same paired volumetric delivery rate reduction."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">Heating Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / <a href="/states/california/">California (30.86¢/kWh EIA)</a> / CA $24.15 Base Services Charge Break-Even (2026)</div>
+
+    <article class="content-section" style="margin-top:8px;">
+      <h1>2026 California $24.15 Base Services Charge Break-Even Calculator: PG&amp;E, SCE &amp; SDG&amp;E</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        Verified Dec 21, 2026 · Sources: CPUC Decision <code>D.24-05-028</code> (AB 205), SDG&amp;E &amp; SCE Base Services Charge docs, PG&amp;E 2026 schedules
+      </p>
+      <p>
+        Between October 2025 and March 2026, all three major California investor-owned utilities moved fixed grid costs out of per-kWh delivery rates and into a flat monthly <strong>Base Services Charge</strong> mandated by AB 205 (CPUC Decision <code>D.24-05-028</code>). Whether that restructure raised or lowered your electric bill depends almost entirely on how many kilowatt-hours you import from the grid each month.
+      </p>
+
+      <div class="callout-box">
+        <strong>Short answer (illustrative 4.7¢–5.0¢/kWh estimated delivery cut):</strong>
+        On a standard PG&amp;E plan with no prior additive fixed fee (<code>E-TOU-C</code>, <code>E-TOU-D</code>, or <code>EV2-A</code>), a household breaks even around <strong>483–514 kWh/month</strong>—virtually right at California's ~503 kWh/mo residential average. Low-usage coastal apartments pay more, high-usage EV or heat-pump homes pay less, and rooftop solar owners face a non-bypassable <strong>$24.15/month ($289.80/year)</strong> floor that export credits cannot offset.
+      </div>
+
+      <h2>Interactive California Base Services Charge Break-Even Calculator</h2>
+      <p>Choose your utility/income tier, enter your monthly net grid import (kWh), and adjust the paired volumetric delivery cut estimate (runs 100% locally in your browser):</p>
+      <div id="ca-bsc-calc" class="card" style="padding:18px;margin:12px 0 22px;">
+        <div class="form-grid">
+          <label>Utility Plan / Income Tier
+            <select id="bsc-tier">
+              <option value="pge-standard">PG&amp;E Standard (E-TOU-C / E-TOU-D / EV2-A) — $24.15</option>
+              <option value="pge-eelec">PG&amp;E E-ELEC (prior $15/mo fixed) — $24.15</option>
+              <option value="sce-standard">SCE Standard (TOU-D-4-9PM / PRIME) — $24.15</option>
+              <option value="sdge-standard">SDG&amp;E Standard (TOU-DR1 / EV-TOU-5) — $24.15</option>
+              <option value="fera">FERA / DRAH Tier 2 (All CA IOUs) — $12.08</option>
+              <option value="care">CARE Tier 1 (All CA IOUs) — $6.00</option>
+            </select>
+          </label>
+          <label>Monthly Grid Import (kWh)
+            <input id="bsc-kwh" type="number" step="25" min="0" max="15000" value="500" />
+          </label>
+          <label>Est. Volumetric Rate Cut (¢/kWh)
+            <input id="bsc-cut" type="number" step="0.1" min="0.1" max="25" value="4.7" />
+          </label>
+        </div>
+        <p id="bsc-error" class="error-banner" hidden></p>
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Break-Even Usage</div>
+            <div id="bsc-out-be" class="kpi-value mono">514 kWh/mo</div>
+            <div id="bsc-out-be-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Monthly Impact</div>
+            <div id="bsc-out-mo" class="kpi-value mono">+$0.65/mo</div>
+            <div id="bsc-out-mo-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net Annual Impact</div>
+            <div id="bsc-out-yr" class="kpi-value mono">+$7.80/yr</div>
+            <div id="bsc-out-yr-sub" class="kpi-sub"></div>
+          </div>
+        </div>
+      </div>
+
+      <h2>1. Rollout Timeline &amp; Income-Graduated Tiers</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Utility / Tier</th>
+              <th>Effective Date</th>
+              <th>Monthly Base Charge</th>
+              <th>Annual Floor</th>
+              <th>Paired Per-kWh Cut (Est.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SDG&amp;E</strong> (Standard)</td>
+              <td>Oct 1, 2025</td>
+              <td class="mono">~$24.15 ($22.22–$26.18*)</td>
+              <td class="mono">~$289.80</td>
+              <td>~10% / ~5.0¢/kWh delivery</td>
+            </tr>
+            <tr>
+              <td><strong>SCE</strong> (Standard)</td>
+              <td>Nov 15, 2025</td>
+              <td class="mono">~$24.15 ($0.79/day)</td>
+              <td class="mono">~$289.80</td>
+              <td>~10% average reduction</td>
+            </tr>
+            <tr>
+              <td><strong>PG&amp;E</strong> (Standard)</td>
+              <td>Mar 1, 2026</td>
+              <td class="mono">$24.15 ($0.79343/day)</td>
+              <td class="mono">$289.80</td>
+              <td>~4.7¢/kWh avg (est.)</td>
+            </tr>
+            <tr>
+              <td><strong>FERA / DRAH</strong> (Tier 2)</td>
+              <td>Same per utility</td>
+              <td class="mono">$12.08/month</td>
+              <td class="mono">$144.96</td>
+              <td>Same delivery cut + 18% FERA</td>
+            </tr>
+            <tr>
+              <td><strong>CARE</strong> (Tier 1)</td>
+              <td>Same per utility</td>
+              <td class="mono">$6.00/month</td>
+              <td class="mono">$72.00</td>
+              <td>Same delivery cut + ≥30% CARE</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);">*SDG&amp;E multiplies the daily Base Services Charge by actual billing-cycle days, so monthly line items range from $22.22 to $26.18 (standard), $11.11 to $13.10 (FERA/DRAH), and $5.53 to $6.51 (CARE).</p>
+
+      <h2>2. The Exact Break-Even Formula by Rate Plan (PG&amp;E Example)</h2>
+      <div class="formula-box">Break-Even Monthly Grid Import (kWh) = Net Fixed Fee Increase ($) ÷ Volumetric Rate Cut ($/kWh)</div>
+      <p>Because PG&amp;E's older ~$10/month <em>Minimum Delivery Charge</em> acted as a bill floor rather than an additive fixed fee, any household already consuming more than $10 of power paid $0 extra fixed fee before March 2026. By contrast, <code>E-ELEC</code> (mandatory for NEM 3.0 solar) already carried a separate <strong>$15.00/month</strong> fixed fee.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PG&amp;E Plan / Tier</th>
+              <th>Prior Additive Fixed Fee</th>
+              <th>Net Fixed Increase</th>
+              <th>Break-Even @ 5.0¢ Cut</th>
+              <th>Break-Even @ 4.7¢ Cut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>E-TOU-C</code> / <code>E-TOU-D</code> / <code>EV2-A</code></td>
+              <td class="mono">$0.00 (floor only)</td>
+              <td class="mono">+$24.15/mo</td>
+              <td class="mono"><strong>483 kWh/mo</strong></td>
+              <td class="mono"><strong>514 kWh/mo</strong></td>
+            </tr>
+            <tr>
+              <td><code>E-ELEC</code> (NEM 3.0 / EV + Battery)</td>
+              <td class="mono">$15.00/mo</td>
+              <td class="mono">+$9.15/mo</td>
+              <td class="mono"><strong>183 kWh/mo</strong></td>
+              <td class="mono"><strong>195 kWh/mo</strong></td>
+            </tr>
+            <tr>
+              <td><strong>FERA</strong> (Tier 2)</td>
+              <td class="mono">$0.00</td>
+              <td class="mono">+$12.08/mo</td>
+              <td class="mono"><strong>242 kWh/mo</strong></td>
+              <td class="mono"><strong>257 kWh/mo</strong></td>
+            </tr>
+            <tr>
+              <td><strong>CARE</strong> (Tier 1)</td>
+              <td class="mono">$0.00</td>
+              <td class="mono">+$6.00/mo</td>
+              <td class="mono"><strong>120 kWh/mo</strong></td>
+              <td class="mono"><strong>128 kWh/mo</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Net Monthly &amp; Annual Impact by Household Profile (Standard $24.15 Tier)</h2>
+      <p>Using an illustrative <strong>5.0¢/kWh</strong> volumetric cut (<code>+$24.15 − kWh × $0.05</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Household Profile</th>
+              <th>Monthly Grid Import</th>
+              <th>Net Monthly Change</th>
+              <th>Net Annual Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100%-Offset Legacy NEM 2.0 Solar*</td>
+              <td class="mono">~0 kWh net</td>
+              <td class="mono"><strong>+$14.15/mo</strong></td>
+              <td class="mono"><strong>+$170/yr</strong></td>
+            </tr>
+            <tr>
+              <td>Coastal Apartment / Frugal Condo</td>
+              <td class="mono">250 kWh</td>
+              <td class="mono"><strong>+$11.65/mo</strong></td>
+              <td class="mono"><strong>+$140/yr</strong></td>
+            </tr>
+            <tr>
+              <td>California Average Home (~503 kWh)</td>
+              <td class="mono">500 kWh</td>
+              <td class="mono"><strong>−$0.85/mo</strong> (+$0.65 @ 4.7¢)</td>
+              <td class="mono">−$10 to +$8/yr</td>
+            </tr>
+            <tr>
+              <td>Family Home w/ Summer AC</td>
+              <td class="mono">750 kWh</td>
+              <td class="mono"><strong>−$13.35/mo</strong></td>
+              <td class="mono"><strong>−$160/yr</strong></td>
+            </tr>
+            <tr>
+              <td>EV + Heat Pump All-Electric Home</td>
+              <td class="mono">1,000 kWh</td>
+              <td class="mono"><strong>−$25.85/mo</strong></td>
+              <td class="mono"><strong>−$310/yr</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);">*Compares the new $24.15/mo non-bypassable floor against a legacy ~$10/mo minimum delivery floor (net +$14.15/mo). Note that lower per-kWh rates also slightly reduce the dollar value of NEM 2.0 energy export credits and battery peak arbitrage.</p>
+
+      <h2>4. What the Rate Cut Does <em>Not</em> Guarantee</h2>
+      <ul>
+        <li><strong>No fixed statutory rate-cut number:</strong> The ~4.7¢–5.0¢/kWh offset is an estimate derived from CPUC <code>D.24-05-028</code> and utility implementation summaries; actual reductions vary by tariff, CCA generation provider, baseline territory, and subsequent wildfire or grid rate adjustments.</li>
+        <li><strong>Solar cannot zero out your bill:</strong> Under PG&amp;E, SCE, and SDG&amp;E rules, monthly generation/export credits cannot offset the Base Services Charge. Budget <code>$289.80/year</code> as a baseline connection cost before taxes.</li>
+        <li><strong>EV &amp; 4–9 PM TOU timing still dominates:</strong> Shifting a 200–300 kWh/month EV charging load out of 4–9 PM peak windows generally saves far more than the Base Services Charge restructuring. Test your exact loads inside the free WattLedger simulator.</li>
+      </ul>
+
+      <p class="cta-row">
+        <a class="btn-primary" href="/?scenario=pge-wfh-ev">Open PG&amp;E EV2-A TOU Simulator &rarr;</a>
+        <a class="btn-secondary" href="/states/california/">California EIA Rate Calculator</a>
+        <a class="btn-secondary" href="/guides/tou-vs-flat-rate-ev-wfh-2026/">2026 TOU vs. Flat Guide</a>
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>What is the break-even kWh for California's $24.15 Base Services Charge?</summary>
+        <p>On standard PG&amp;E plans with no prior additive fixed charge (E-TOU-C, E-TOU-D, EV2-A), break-even sits around 483–514 kWh/month at an estimated 4.7¢–5.0¢/kWh delivery reduction. On E-ELEC (prior $15/mo fixed fee), break-even drops to 183–195 kWh/month.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can rooftop solar export credits offset the $24.15 monthly Base Services Charge?</summary>
+        <p>No. Under PG&amp;E, SCE, and SDG&amp;E rules implementing CPUC Decision D.24-05-028, export credits cannot offset the Base Services Charge, creating a $289.80/year baseline connection floor on standard tiers before taxes.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much is the Base Services Charge for CARE and FERA customers?</summary>
+        <p>CARE (Tier 1) households pay $6.00/month ($72/year) and FERA/DRAH (Tier 2) households pay $12.08/month ($144.96/year), while still receiving the paired volumetric delivery rate reduction.</p>
+      </details>
+
+      <h2>Sources &amp; Methodology Notes</h2>
+      <ul>
+        <li>CPUC Decision <code>D.24-05-028</code> (AB 205 Income-Graduated Fixed Charge, renamed Base Services Charge)</li>
+        <li>San Diego Gas &amp; Electric — <a href="https://www.sdge.com/electric-billing" rel="noopener noreferrer" target="_blank">Base Services Charge FAQ</a> (~10% / ~5¢/kWh delivery cut estimate, billing-day range)</li>
+        <li>Southern California Edison — <a href="https://www.sce.com/save-money/rates-financing/residential-rate-plans/bsc" rel="noopener noreferrer" target="_blank">Base Services Charge</a> (effective Nov 15, 2025; $0.79/day)</li>
+        <li>PG&amp;E Residential Rate Schedules (effective Mar–Jun 2026; $24.15/$12.08/$6.00 tiers &amp; ~4.7¢/kWh est.)</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · <a href="/appliances/">Appliances</a> · <a href="/states/">50 States</a></div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/ca_bsc_calc.js"></script>
+</body>
+</html>

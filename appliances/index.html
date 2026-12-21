@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Home Appliance Electricity Cost Calculators (EIA 18.17¢/kWh Avg) — WattLedger</title>
+  <meta name="description" content="Compare real monthly electricity costs of 9 major U.S. home appliances—space heater, heat pump, pool pump, water heater, dehumidifier, dryer, AC, PC &amp; base load—using Sep 2026 EIA rates." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/appliances/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/appliances/" />
+  <meta property="og:title" content="2026 Home Appliance Electricity Cost Calculators — WattLedger" />
+  <meta property="og:description" content="Duty-cycle-accurate calculators and 51-state Sep 2026 EIA cost rankings for major household electric loads." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Appliance Calculators", "item": "https://suyoi-prog.github.io/appliances/"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/" aria-current="page">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">Heating Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / 2026 Appliance Electricity Cost Calculators</div>
+    <article class="content-section" style="margin-top:8px;">
+      <h1>2026 Home Appliance Electricity Cost Calculators (U.S. EIA Sep 2026)</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        Verified Dec 21, 2026 · U.S. Average: <strong>18.17¢/kWh</strong> · NV: 13.25¢ · CA: 30.86¢ · HI: 48.31¢ (EIA EPM Table 5.6.A)
+      </p>
+      <p>
+        Simple wattage × hours formulas overestimate cycling appliances like heaters, dehumidifiers, and ACs by 40%–60%—while outdated 10¢/kWh web calculators underestimate real 2026 utility bills by half. Pick any appliance below for its interactive duty-cycle calculator, TOU peak-window penalty check, and full 51-state cost ranking. Looking for EV home charging? Open our dedicated <a href="/guides/ev-level-1-vs-level-2-charging-cost-2026/">2026 EV Level 1 vs. Level 2 Charging Guide</a>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Appliance (Typical Profile)</th>
+              <th>Monthly kWh</th>
+              <th>U.S. Avg (18.17¢)</th>
+              <th>NV (13.25¢)</th>
+              <th>CA (30.86¢)</th>
+              <th>HI (48.31¢)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/appliances/pool-pump/"><strong>Pool Pump (1.5 HP)</strong></a><br/><span class="kpi-sub">1,800 W · 8 hr/d @ 100%</span></td><td class="mono">437.8 kWh</td><td class="mono">$79.54</td><td class="mono">$58.00</td><td class="mono">$135.09</td><td class="mono">$211.48</td></tr>
+            <tr><td><a href="/appliances/water-heater/"><strong>Electric Water Heater</strong></a><br/><span class="kpi-sub">4,500 W · 3 hr/d @ 85%</span></td><td class="mono">348.8 kWh</td><td class="mono">$63.38</td><td class="mono">$46.22</td><td class="mono">$107.65</td><td class="mono">$168.52</td></tr>
+            <tr><td><a href="/appliances/refrigerator-base-load/"><strong>Fridge &amp; Base Load (24/7)</strong></a><br/><span class="kpi-sub">420 W · 24 hr/d @ 100%</span></td><td class="mono">306.4 kWh</td><td class="mono">$55.68</td><td class="mono">$40.60</td><td class="mono">$94.56</td><td class="mono">$148.04</td></tr>
+            <tr><td><a href="/appliances/heat-pump/"><strong>Central Heat Pump (3-Ton)</strong></a><br/><span class="kpi-sub">3,200 W · 6 hr/d @ 50%</span></td><td class="mono">291.8 kWh</td><td class="mono">$53.03</td><td class="mono">$38.67</td><td class="mono">$90.06</td><td class="mono">$140.99</td></tr>
+            <tr><td><a href="/appliances/space-heater/"><strong>1,500W Space Heater</strong></a><br/><span class="kpi-sub">1,500 W · 8 hr/d @ 55%</span></td><td class="mono">200.6 kWh</td><td class="mono">$36.46</td><td class="mono">$26.58</td><td class="mono">$61.92</td><td class="mono">$96.93</td></tr>
+            <tr><td><a href="/appliances/window-ac/"><strong>Window / Portable AC</strong></a><br/><span class="kpi-sub">1,200 W · 8 hr/d @ 50%</span></td><td class="mono">145.9 kWh</td><td class="mono">$26.51</td><td class="mono">$19.33</td><td class="mono">$45.03</td><td class="mono">$70.49</td></tr>
+            <tr><td><a href="/appliances/dehumidifier/"><strong>Dehumidifier (50-Pint)</strong></a><br/><span class="kpi-sub">650 W · 14 hr/d @ 45%</span></td><td class="mono">124.5 kWh</td><td class="mono">$22.62</td><td class="mono">$16.49</td><td class="mono">$38.42</td><td class="mono">$60.14</td></tr>
+            <tr><td><a href="/appliances/clothes-dryer/"><strong>Electric Clothes Dryer</strong></a><br/><span class="kpi-sub">4,800 W · 1 hr/d @ 80%</span></td><td class="mono">116.7 kWh</td><td class="mono">$21.21</td><td class="mono">$15.47</td><td class="mono">$36.02</td><td class="mono">$56.40</td></tr>
+            <tr><td><a href="/appliances/gaming-pc/"><strong>Gaming PC / Home Office</strong></a><br/><span class="kpi-sub">350 W · 8 hr/d @ 75%</span></td><td class="mono">63.8 kWh</td><td class="mono">$11.60</td><td class="mono">$8.46</td><td class="mono">$19.70</td><td class="mono">$30.84</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Interactive Appliance Calculators</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/appliances/pool-pump/"><h3>Pool Pump (1.5 HP)</h3><p>438 kWh/mo · $79.54/mo U.S. avg (Outdoor)</p></a>
+        <a class="guide-card" href="/appliances/water-heater/"><h3>Electric Water Heater</h3><p>349 kWh/mo · $63.38/mo U.S. avg (Water Heating)</p></a>
+        <a class="guide-card" href="/appliances/refrigerator-base-load/"><h3>Fridge &amp; Base Load (24/7)</h3><p>306 kWh/mo · $55.68/mo U.S. avg (Base Load)</p></a>
+        <a class="guide-card" href="/appliances/heat-pump/"><h3>Central Heat Pump (3-Ton)</h3><p>292 kWh/mo · $53.03/mo U.S. avg (HVAC)</p></a>
+        <a class="guide-card" href="/appliances/space-heater/"><h3>1,500W Space Heater</h3><p>201 kWh/mo · $36.46/mo U.S. avg (Heating)</p></a>
+        <a class="guide-card" href="/appliances/window-ac/"><h3>Window / Portable AC</h3><p>146 kWh/mo · $26.51/mo U.S. avg (HVAC)</p></a>
+        <a class="guide-card" href="/appliances/dehumidifier/"><h3>Dehumidifier (50-Pint)</h3><p>124 kWh/mo · $22.62/mo U.S. avg (Appliance)</p></a>
+        <a class="guide-card" href="/appliances/clothes-dryer/"><h3>Electric Clothes Dryer</h3><p>117 kWh/mo · $21.21/mo U.S. avg (Laundry)</p></a>
+        <a class="guide-card" href="/appliances/gaming-pc/"><h3>Gaming PC / Home Office</h3><p>64 kWh/mo · $11.60/mo U.S. avg (Office &amp; Tech)</p></a>
+      </div>
+
+      <p class="cta-row">
+        <a class="btn-primary" href="/">Combine Appliances in Whole-Home TOU Simulator &rarr;</a>
+        <a class="btn-secondary" href="/states/">Compare All 50 States + D.C. &rarr;</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · Official U.S. EIA Sep 2026 Data</div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/states/">50 States</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+</body>
+</html>

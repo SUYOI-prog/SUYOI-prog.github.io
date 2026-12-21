@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pool Pump Electricity Cost Calculator (2026): Single vs. Variable Speed: $79.54/mo Avg — WattLedger</title>
+  <meta name="description" content="Calculate monthly and annual pool pump electricity cost across all 50 U.S. states using Sep 2026 EIA rates—and model variable-speed RPM cube-law savings. Sep 2026 EIA avg: 438 kWh/mo ($79.54/mo U.S., $58.00 NV to $211.48 HI)." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/appliances/pool-pump/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/appliances/pool-pump/" />
+  <meta property="og:title" content="Pool Pump Electricity Cost Calculator (2026): Single vs. Variable Speed: $79.54/mo Avg — WattLedger" />
+  <meta property="og:description" content="Calculate monthly and annual pool pump electricity cost across all 50 U.S. states using Sep 2026 EIA rates—and model variable-speed RPM cube-law savings. Sep 2026 EIA avg: 438 kWh/mo ($79.54/mo U.S., $58.00 NV to $211.48 HI)." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pool Pump Electricity Cost Calculator (2026): Single vs. Variable Speed: $79.54/mo Avg — WattLedger" />
+  <meta name="twitter:description" content="Calculate monthly and annual pool pump electricity cost across all 50 U.S. states using Sep 2026 EIA rates—and model variable-speed RPM cube-law savings. Sep 2026 EIA avg: 438 kWh/mo ($79.54/mo U.S., $58.00 NV to $211.48 HI)." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pool Pump Electricity Cost Calculator (2026): Single vs. Variable Speed", "url": "https://suyoi-prog.github.io/appliances/pool-pump/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate monthly and annual pool pump electricity cost across all 50 U.S. states using Sep 2026 EIA rates—and model variable-speed RPM cube-law savings. Sep 2026 EIA avg: 438 kWh/mo ($79.54/mo U.S., $58.00 NV to $211.48 HI)."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Appliance Calculators", "item": "https://suyoi-prog.github.io/appliances/"}, {"@type": "ListItem", "position": 3, "name": "Pool Pump (1.5 HP)", "item": "https://suyoi-prog.github.io/appliances/pool-pump/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a 1.5 HP pool pump cost to run per month?", "acceptedAnswer": {"@type": "Answer", "text": "At 1,800 W × 8 hrs/day (437.8 kWh/month), it costs ~$79.54/mo at the 18.17¢/kWh U.S. EIA avg, ~$58.00/mo in Nevada, and ~$135.09/mo in California (30.86¢/kWh)."}}, {"@type": "Question", "name": "How fast does a variable-speed pool pump pay back?", "acceptedAnswer": {"@type": "Answer", "text": "Dropping from 438 kWh/mo (single-speed) to ~109 kWh/mo (VS) saves ~329 kWh/mo: ~$60/mo ($717/yr) at U.S. avg rates or ~$101/mo ($1,218/yr) in CA—paying back a $900–$1,400 VS unit in ~1–2 years."}}, {"@type": "Question", "name": "Should I run my pool pump during the day or at night?", "acceptedAnswer": {"@type": "Answer", "text": "Under flat rates, midday warmth slightly helps chlorine efficiency and UV balance; under TOU rates (4–9 PM peak), shift 100% of filtration to off-peak night or morning super off-peak windows."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Pool Pump (1.5 HP) calculator</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/" aria-current="page">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">Heating Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / <a href="/appliances/">Appliance Calculators</a> / Pool Pump (1.5 HP)</div>
+
+    <section class="content-section" style="margin-top:8px;">
+      <h1>Single-Speed Pool Pump (1.5 HP) Electricity Cost Calculator (2026 EIA Data)</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        Verified Dec 21, 2026 · Source: U.S. EIA Electric Power Monthly Table 5.6.A (Sep 2026 avg: <strong>18.17¢/kWh</strong>) · Runs 100% locally in your browser
+      </p>
+      <p>Calculate monthly and annual pool pump electricity cost across all 50 U.S. states using Sep 2026 EIA rates—and model variable-speed RPM cube-law savings.</p>
+
+      <div class="kpi-grid" style="margin:18px 0;">
+        <div class="kpi-card">
+          <div class="kpi-label">U.S. Avg Monthly Cost</div>
+          <div class="kpi-value mono">$79.54</div>
+          <div class="kpi-sub">437.8 kWh/mo @ 18.17¢/kWh ($955.02/yr)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Effective Hourly Cost</div>
+          <div class="kpi-value mono">$0.33/hr</div>
+          <div class="kpi-sub">1,800 W × 100% duty = 1800 W avg</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Lowest State (Nevada)</div>
+          <div class="kpi-value mono">$58.00/mo</div>
+          <div class="kpi-sub">13.25¢/kWh EIA Sep 2026</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">High-Rate States (CA / HI)</div>
+          <div class="kpi-value mono">$135.09 / $211.48</div>
+          <div class="kpi-sub">MA: $135.57/mo (30.97¢/kWh)</div>
+        </div>
+      </div>
+
+      <h2>Interactive Pool Pump (1.5 HP) Cost &amp; TOU Calculator</h2>
+      <p>Select your state (Sep 2026 EIA benchmark) or enter your exact utility ¢/kWh, runtime, duty cycle, and Time-of-Use peak spread:</p>
+      <div id="appliance-calc" data-appliance-slug="pool-pump" class="card" style="padding:18px;margin-top:12px;">
+        <div class="form-grid">
+          <label>State / EIA Preset
+            <select id="ac-state">
+              <option value="US" data-rate="18.17" data-slug="us" data-name="U.S. Average">U.S. National Average (18.17¢/kWh)</option>
+              <option value="AL" data-rate="16.64" data-slug="alabama" data-name="Alabama">Alabama (16.64¢/kWh)</option>
+              <option value="AK" data-rate="28.00" data-slug="alaska" data-name="Alaska">Alaska (28.00¢/kWh)</option>
+              <option value="AZ" data-rate="14.92" data-slug="arizona" data-name="Arizona">Arizona (14.92¢/kWh)</option>
+              <option value="AR" data-rate="14.54" data-slug="arkansas" data-name="Arkansas">Arkansas (14.54¢/kWh)</option>
+              <option value="CA" data-rate="30.86" data-slug="california" data-name="California">California (30.86¢/kWh)</option>
+              <option value="CO" data-rate="17.88" data-slug="colorado" data-name="Colorado">Colorado (17.88¢/kWh)</option>
+              <option value="CT" data-rate="27.09" data-slug="connecticut" data-name="Connecticut">Connecticut (27.09¢/kWh)</option>
+              <option value="DE" data-rate="18.89" data-slug="delaware" data-name="Delaware">Delaware (18.89¢/kWh)</option>
+              <option value="DC" data-rate="25.82" data-slug="district-of-columbia" data-name="District of Columbia">District of Columbia (25.82¢/kWh)</option>
+              <option value="FL" data-rate="14.74" data-slug="florida" data-name="Florida">Florida (14.74¢/kWh)</option>
+              <option value="GA" data-rate="16.27" data-slug="georgia" data-name="Georgia">Georgia (16.27¢/kWh)</option>
+              <option value="HI" data-rate="48.31" data-slug="hawaii" data-name="Hawaii">Hawaii (48.31¢/kWh)</option>
+              <option value="ID" data-rate="14.39" data-slug="idaho" data-name="Idaho">Idaho (14.39¢/kWh)</option>
+              <option value="IL" data-rate="19.14" data-slug="illinois" data-name="Illinois">Illinois (19.14¢/kWh)</option>
+              <option value="IN" data-rate="17.05" data-slug="indiana" data-name="Indiana">Indiana (17.05¢/kWh)</option>
+              <option value="IA" data-rate="14.99" data-slug="iowa" data-name="Iowa">Iowa (14.99¢/kWh)</option>
+              <option value="KS" data-rate="15.83" data-slug="kansas" data-name="Kansas">Kansas (15.83¢/kWh)</option>
+              <option value="KY" data-rate="13.54" data-slug="kentucky" data-name="Kentucky">Kentucky (13.54¢/kWh)</option>
+              <option value="LA" data-rate="13.33" data-slug="louisiana" data-name="Louisiana">Louisiana (13.33¢/kWh)</option>
+              <option value="ME" data-rate="31.29" data-slug="maine" data-name="Maine">Maine (31.29¢/kWh)</option>
+              <option value="MD" data-rate="21.54" data-slug="maryland" data-name="Maryland">Maryland (21.54¢/kWh)</option>
+              <option value="MA" data-rate="30.97" data-slug="massachusetts" data-name="Massachusetts">Massachusetts (30.97¢/kWh)</option>
+              <option value="MI" data-rate="23.17" data-slug="michigan" data-name="Michigan">Michigan (23.17¢/kWh)</option>
+              <option value="MN" data-rate="17.37" data-slug="minnesota" data-name="Minnesota">Minnesota (17.37¢/kWh)</option>
+              <option value="MS" data-rate="14.47" data-slug="mississippi" data-name="Mississippi">Mississippi (14.47¢/kWh)</option>
+              <option value="MO" data-rate="16.01" data-slug="missouri" data-name="Missouri">Missouri (16.01¢/kWh)</option>
+              <option value="MT" data-rate="15.69" data-slug="montana" data-name="Montana">Montana (15.69¢/kWh)</option>
+              <option value="NE" data-rate="13.87" data-slug="nebraska" data-name="Nebraska">Nebraska (13.87¢/kWh)</option>
+              <option value="NV" data-rate="13.25" data-slug="nevada" data-name="Nevada">Nevada (13.25¢/kWh)</option>
+              <option value="NH" data-rate="29.17" data-slug="new-hampshire" data-name="New Hampshire">New Hampshire (29.17¢/kWh)</option>
+              <option value="NJ" data-rate="24.64" data-slug="new-jersey" data-name="New Jersey">New Jersey (24.64¢/kWh)</option>
+              <option value="NM" data-rate="16.96" data-slug="new-mexico" data-name="New Mexico">New Mexico (16.96¢/kWh)</option>
+              <option value="NY" data-rate="28.42" data-slug="new-york" data-name="New York">New York (28.42¢/kWh)</option>
+              <option value="NC" data-rate="15.41" data-slug="north-carolina" data-name="North Carolina">North Carolina (15.41¢/kWh)</option>
+              <option value="ND" data-rate="14.29" data-slug="north-dakota" data-name="North Dakota">North Dakota (14.29¢/kWh)</option>
+              <option value="OH" data-rate="19.09" data-slug="ohio" data-name="Ohio">Ohio (19.09¢/kWh)</option>
+              <option value="OK" data-rate="15.22" data-slug="oklahoma" data-name="Oklahoma">Oklahoma (15.22¢/kWh)</option>
+              <option value="OR" data-rate="15.73" data-slug="oregon" data-name="Oregon">Oregon (15.73¢/kWh)</option>
+              <option value="PA" data-rate="22.20" data-slug="pennsylvania" data-name="Pennsylvania">Pennsylvania (22.20¢/kWh)</option>
+              <option value="RI" data-rate="29.93" data-slug="rhode-island" data-name="Rhode Island">Rhode Island (29.93¢/kWh)</option>
+              <option value="SC" data-rate="16.50" data-slug="south-carolina" data-name="South Carolina">South Carolina (16.50¢/kWh)</option>
+              <option value="SD" data-rate="16.31" data-slug="south-dakota" data-name="South Dakota">South Dakota (16.31¢/kWh)</option>
+              <option value="TN" data-rate="13.29" data-slug="tennessee" data-name="Tennessee">Tennessee (13.29¢/kWh)</option>
+              <option value="TX" data-rate="15.91" data-slug="texas" data-name="Texas">Texas (15.91¢/kWh)</option>
+              <option value="UT" data-rate="13.41" data-slug="utah" data-name="Utah">Utah (13.41¢/kWh)</option>
+              <option value="VT" data-rate="24.83" data-slug="vermont" data-name="Vermont">Vermont (24.83¢/kWh)</option>
+              <option value="VA" data-rate="17.74" data-slug="virginia" data-name="Virginia">Virginia (17.74¢/kWh)</option>
+              <option value="WA" data-rate="15.00" data-slug="washington" data-name="Washington">Washington (15.00¢/kWh)</option>
+              <option value="WV" data-rate="16.23" data-slug="west-virginia" data-name="West Virginia">West Virginia (16.23¢/kWh)</option>
+              <option value="WI" data-rate="19.42" data-slug="wisconsin" data-name="Wisconsin">Wisconsin (19.42¢/kWh)</option>
+              <option value="WY" data-rate="14.96" data-slug="wyoming" data-name="Wyoming">Wyoming (14.96¢/kWh)</option>
+            </select>
+          </label>
+          <label>Flat Electricity Rate (¢/kWh)
+            <input id="ac-rate" type="number" step="0.01" min="0.1" max="200" value="18.17" />
+          </label>
+          <label>Nameplate Power (Watts)
+            <input id="ac-watts" type="number" step="10" min="1" max="25000" value="1800" />
+          </label>
+          <label>Daily Plugged-In Hours
+            <input id="ac-hours" type="number" step="0.1" min="0" max="24" value="8" />
+          </label>
+          <label>Thermostat / Load Duty Cycle (%)
+            <input id="ac-duty" type="number" step="5" min="0" max="100" value="100" />
+          </label>
+          <label>Billing Cycle (Days)
+            <input id="ac-days" type="number" step="0.1" min="1" max="366" value="30.4" />
+          </label>
+          <label>TOU Peak Rate (¢/kWh)
+            <input id="ac-tou-peak" type="number" step="0.1" min="0.1" max="200" value="28.00" />
+          </label>
+          <label>TOU Off-Peak Rate (¢/kWh)
+            <input id="ac-tou-offpeak" type="number" step="0.1" min="0.1" max="200" value="11.00" />
+          </label>
+          <label>Share Run on 4–9 PM Peak (%)
+            <input id="ac-peak-share" type="number" step="5" min="0" max="100" value="25" />
+          </label>
+        </div>
+        <p id="ac-error" class="error-banner" hidden></p>
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Hourly Cost</div>
+            <div id="ac-out-hourly" class="kpi-value mono">$0.33/hr</div>
+            <div id="ac-out-hourly-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Monthly Flat Cost</div>
+            <div id="ac-out-monthly" class="kpi-value mono">$79.54</div>
+            <div id="ac-out-monthly-kwh" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Annual Flat Cost</div>
+            <div id="ac-out-annual" class="kpi-value mono">$955.02</div>
+            <div id="ac-out-annual-kwh" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Monthly TOU Cost</div>
+            <div id="ac-out-tou" class="kpi-value mono">—</div>
+            <div id="ac-out-tou-sub" class="kpi-sub"></div>
+          </div>
+        </div>
+        <p class="cta-row" style="margin-bottom:0;">
+          <a class="btn-primary" href="/">Stack Multiple Appliances in Full Simulator &rarr;</a>
+          <a id="ac-state-link" class="btn-secondary" href="/states/">Browse all 50 states + D.C. &rarr;</a>
+        </p>
+      </div>
+
+      <h2>3 Usage Scenarios (Monthly Cost Comparison)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Usage Profile</th>
+              <th>Monthly kWh</th>
+              <th>U.S. Avg (18.17¢)</th>
+              <th>NV (13.25¢)</th>
+              <th>CA (30.86¢)</th>
+              <th>MA (30.97¢)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Variable-Speed Low RPM (12 hrs @ 300W)</strong><br/><span class="kpi-sub">300 W · 12 hr/d @ 100%</span></td><td class="mono">109.4 kWh</td><td class="mono">$19.89</td><td class="mono">$14.50</td><td class="mono">$33.77</td><td class="mono">$33.89</td></tr>
+            <tr><td><strong>Single-Speed 1.5 HP (8 hrs/day)</strong><br/><span class="kpi-sub">1,800 W · 8 hr/d @ 100%</span></td><td class="mono">437.8 kWh</td><td class="mono">$79.54</td><td class="mono">$58.00</td><td class="mono">$135.09</td><td class="mono">$135.57</td></tr>
+            <tr><td><strong>Single-Speed Heavy Summer (12 hrs/day)</strong><br/><span class="kpi-sub">1,800 W · 12 hr/d @ 100%</span></td><td class="mono">656.6 kWh</td><td class="mono">$119.31</td><td class="mono">$87.00</td><td class="mono">$202.64</td><td class="mono">$203.36</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why Variable-Speed Pool Pumps Cut Electricity 65%–80% (Pump Affinity Law)</h2>
+      
+        <p>Unlike intermittent heaters or dryers, a single-speed 1.5 HP pool pump runs at <strong>100% duty cycle (3,450 RPM)</strong> for hours every single day—pulling roughly <strong>1,600–2,000 W</strong> continuously. At 8 hours/day, a 1,800 W pump consumes <strong>438 kWh every month</strong> (5,256 kWh/year if open year-round—often the single biggest electric bill item in Sunbelt homes after AC).</p>
+        <p>The physics advantage of a <strong>variable-speed (VS) pump</strong> comes from the centrifugal pump affinity law: <strong>power scales with the cube of RPM (P ∝ RPM³)</strong>. Cutting pump speed in half (from 3,450 to 1,725 RPM) halves water flow, so you run it twice as long—yet wattage plunges by <strong>87.5%</strong> (1,800 W → ~225 W), slashing total energy for the same daily water turnover by ~75%.</p>
+        <ul>
+          <li><strong>DOE Title 10 Mandate:</strong> Most replacement dedicated-purpose pool pumps above ~1 HP sold in the U.S. must now meet federal energy factor rules (typically satisfied by VS motors).</li>
+          <li><strong>Avoid 4–9 PM TOU entirely:</strong> Pool turnover does not care about the clock. Put a digital timer (or VS schedule) strictly in overnight or midday super off-peak hours.</li>
+          <li><strong>Trim daily turnover hours:</strong> Many owners over-run filtration at 10–12 hrs/day when 6–8 hrs of proper turnover (or 12 hrs at low VS speed) keeps water crystal clear.</li>
+        </ul>
+        
+
+      <h2>2026 Cost in Every U.S. State (All 50 States + D.C.)</h2>
+      <p>Calculated for the baseline profile above (<strong>437.8 kWh/month</strong>) using official September 2026 U.S. EIA residential all-in rates. Filter by state name or click any state to open its full EIA calculator:</p>
+      <input id="state-table-filter" class="filter-input" type="search" placeholder="Filter states (e.g., California, Texas, OH)..." aria-label="Filter states table" />
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>State / Jurisdiction</th>
+              <th>Sep 2026 Rate</th>
+              <th>Monthly Cost</th>
+              <th>Annual Cost</th>
+            </tr>
+          </thead>
+          <tbody id="appliance-state-tbody">
+            <tr><td class="mono">#1</td><td><a href="/states/hawaii/">Hawaii (HI)</a></td><td class="mono">48.31¢</td><td class="mono">$211.48</td><td class="mono">$2,539.17</td></tr>
+            <tr><td class="mono">#2</td><td><a href="/states/maine/">Maine (ME)</a></td><td class="mono">31.29¢</td><td class="mono">$136.98</td><td class="mono">$1,644.60</td></tr>
+            <tr><td class="mono">#3</td><td><a href="/states/massachusetts/">Massachusetts (MA)</a></td><td class="mono">30.97¢</td><td class="mono">$135.57</td><td class="mono">$1,627.78</td></tr>
+            <tr><td class="mono">#4</td><td><a href="/states/california/">California (CA)</a></td><td class="mono">30.86¢</td><td class="mono">$135.09</td><td class="mono">$1,622.00</td></tr>
+            <tr><td class="mono">#5</td><td><a href="/states/rhode-island/">Rhode Island (RI)</a></td><td class="mono">29.93¢</td><td class="mono">$131.02</td><td class="mono">$1,573.12</td></tr>
+            <tr><td class="mono">#6</td><td><a href="/states/new-hampshire/">New Hampshire (NH)</a></td><td class="mono">29.17¢</td><td class="mono">$127.69</td><td class="mono">$1,533.18</td></tr>
+            <tr><td class="mono">#7</td><td><a href="/states/new-york/">New York (NY)</a></td><td class="mono">28.42¢</td><td class="mono">$124.41</td><td class="mono">$1,493.76</td></tr>
+            <tr><td class="mono">#8</td><td><a href="/states/alaska/">Alaska (AK)</a></td><td class="mono">28.00¢</td><td class="mono">$122.57</td><td class="mono">$1,471.68</td></tr>
+            <tr><td class="mono">#9</td><td><a href="/states/connecticut/">Connecticut (CT)</a></td><td class="mono">27.09¢</td><td class="mono">$118.59</td><td class="mono">$1,423.85</td></tr>
+            <tr><td class="mono">#10</td><td><a href="/states/district-of-columbia/">District of Columbia (DC)</a></td><td class="mono">25.82¢</td><td class="mono">$113.03</td><td class="mono">$1,357.10</td></tr>
+            <tr><td class="mono">#11</td><td><a href="/states/vermont/">Vermont (VT)</a></td><td class="mono">24.83¢</td><td class="mono">$108.70</td><td class="mono">$1,305.06</td></tr>
+            <tr><td class="mono">#12</td><td><a href="/states/new-jersey/">New Jersey (NJ)</a></td><td class="mono">24.64¢</td><td class="mono">$107.86</td><td class="mono">$1,295.08</td></tr>
+            <tr><td class="mono">#13</td><td><a href="/states/michigan/">Michigan (MI)</a></td><td class="mono">23.17¢</td><td class="mono">$101.43</td><td class="mono">$1,217.82</td></tr>
+            <tr><td class="mono">#14</td><td><a href="/states/pennsylvania/">Pennsylvania (PA)</a></td><td class="mono">22.20¢</td><td class="mono">$97.18</td><td class="mono">$1,166.83</td></tr>
+            <tr><td class="mono">#15</td><td><a href="/states/maryland/">Maryland (MD)</a></td><td class="mono">21.54¢</td><td class="mono">$94.29</td><td class="mono">$1,132.14</td></tr>
+            <tr><td class="mono">#16</td><td><a href="/states/wisconsin/">Wisconsin (WI)</a></td><td class="mono">19.42¢</td><td class="mono">$85.01</td><td class="mono">$1,020.72</td></tr>
+            <tr><td class="mono">#17</td><td><a href="/states/illinois/">Illinois (IL)</a></td><td class="mono">19.14¢</td><td class="mono">$83.79</td><td class="mono">$1,006.00</td></tr>
+            <tr><td class="mono">#18</td><td><a href="/states/ohio/">Ohio (OH)</a></td><td class="mono">19.09¢</td><td class="mono">$83.57</td><td class="mono">$1,003.37</td></tr>
+            <tr><td class="mono">#19</td><td><a href="/states/delaware/">Delaware (DE)</a></td><td class="mono">18.89¢</td><td class="mono">$82.69</td><td class="mono">$992.86</td></tr>
+            <tr><td class="mono">#20</td><td><a href="/states/colorado/">Colorado (CO)</a></td><td class="mono">17.88¢</td><td class="mono">$78.27</td><td class="mono">$939.77</td></tr>
+            <tr><td class="mono">#21</td><td><a href="/states/virginia/">Virginia (VA)</a></td><td class="mono">17.74¢</td><td class="mono">$77.66</td><td class="mono">$932.41</td></tr>
+            <tr><td class="mono">#22</td><td><a href="/states/minnesota/">Minnesota (MN)</a></td><td class="mono">17.37¢</td><td class="mono">$76.04</td><td class="mono">$912.97</td></tr>
+            <tr><td class="mono">#23</td><td><a href="/states/indiana/">Indiana (IN)</a></td><td class="mono">17.05¢</td><td class="mono">$74.64</td><td class="mono">$896.15</td></tr>
+            <tr><td class="mono">#24</td><td><a href="/states/new-mexico/">New Mexico (NM)</a></td><td class="mono">16.96¢</td><td class="mono">$74.24</td><td class="mono">$891.42</td></tr>
+            <tr><td class="mono">#25</td><td><a href="/states/alabama/">Alabama (AL)</a></td><td class="mono">16.64¢</td><td class="mono">$72.84</td><td class="mono">$874.60</td></tr>
+            <tr><td class="mono">#26</td><td><a href="/states/south-carolina/">South Carolina (SC)</a></td><td class="mono">16.50¢</td><td class="mono">$72.23</td><td class="mono">$867.24</td></tr>
+            <tr><td class="mono">#27</td><td><a href="/states/south-dakota/">South Dakota (SD)</a></td><td class="mono">16.31¢</td><td class="mono">$71.40</td><td class="mono">$857.25</td></tr>
+            <tr><td class="mono">#28</td><td><a href="/states/georgia/">Georgia (GA)</a></td><td class="mono">16.27¢</td><td class="mono">$71.22</td><td class="mono">$855.15</td></tr>
+            <tr><td class="mono">#29</td><td><a href="/states/west-virginia/">West Virginia (WV)</a></td><td class="mono">16.23¢</td><td class="mono">$71.05</td><td class="mono">$853.05</td></tr>
+            <tr><td class="mono">#30</td><td><a href="/states/missouri/">Missouri (MO)</a></td><td class="mono">16.01¢</td><td class="mono">$70.09</td><td class="mono">$841.49</td></tr>
+            <tr><td class="mono">#31</td><td><a href="/states/texas/">Texas (TX)</a></td><td class="mono">15.91¢</td><td class="mono">$69.65</td><td class="mono">$836.23</td></tr>
+            <tr><td class="mono">#32</td><td><a href="/states/kansas/">Kansas (KS)</a></td><td class="mono">15.83¢</td><td class="mono">$69.30</td><td class="mono">$832.02</td></tr>
+            <tr><td class="mono">#33</td><td><a href="/states/oregon/">Oregon (OR)</a></td><td class="mono">15.73¢</td><td class="mono">$68.86</td><td class="mono">$826.77</td></tr>
+            <tr><td class="mono">#34</td><td><a href="/states/montana/">Montana (MT)</a></td><td class="mono">15.69¢</td><td class="mono">$68.68</td><td class="mono">$824.67</td></tr>
+            <tr><td class="mono">#35</td><td><a href="/states/north-carolina/">North Carolina (NC)</a></td><td class="mono">15.41¢</td><td class="mono">$67.46</td><td class="mono">$809.95</td></tr>
+            <tr><td class="mono">#36</td><td><a href="/states/oklahoma/">Oklahoma (OK)</a></td><td class="mono">15.22¢</td><td class="mono">$66.63</td><td class="mono">$799.96</td></tr>
+            <tr><td class="mono">#37</td><td><a href="/states/washington/">Washington (WA)</a></td><td class="mono">15.00¢</td><td class="mono">$65.66</td><td class="mono">$788.40</td></tr>
+            <tr><td class="mono">#38</td><td><a href="/states/iowa/">Iowa (IA)</a></td><td class="mono">14.99¢</td><td class="mono">$65.62</td><td class="mono">$787.87</td></tr>
+            <tr><td class="mono">#39</td><td><a href="/states/wyoming/">Wyoming (WY)</a></td><td class="mono">14.96¢</td><td class="mono">$65.49</td><td class="mono">$786.30</td></tr>
+            <tr><td class="mono">#40</td><td><a href="/states/arizona/">Arizona (AZ)</a></td><td class="mono">14.92¢</td><td class="mono">$65.31</td><td class="mono">$784.20</td></tr>
+            <tr><td class="mono">#41</td><td><a href="/states/florida/">Florida (FL)</a></td><td class="mono">14.74¢</td><td class="mono">$64.53</td><td class="mono">$774.73</td></tr>
+            <tr><td class="mono">#42</td><td><a href="/states/arkansas/">Arkansas (AR)</a></td><td class="mono">14.54¢</td><td class="mono">$63.65</td><td class="mono">$764.22</td></tr>
+            <tr><td class="mono">#43</td><td><a href="/states/mississippi/">Mississippi (MS)</a></td><td class="mono">14.47¢</td><td class="mono">$63.34</td><td class="mono">$760.54</td></tr>
+            <tr><td class="mono">#44</td><td><a href="/states/idaho/">Idaho (ID)</a></td><td class="mono">14.39¢</td><td class="mono">$62.99</td><td class="mono">$756.34</td></tr>
+            <tr><td class="mono">#45</td><td><a href="/states/north-dakota/">North Dakota (ND)</a></td><td class="mono">14.29¢</td><td class="mono">$62.56</td><td class="mono">$751.08</td></tr>
+            <tr><td class="mono">#46</td><td><a href="/states/nebraska/">Nebraska (NE)</a></td><td class="mono">13.87¢</td><td class="mono">$60.72</td><td class="mono">$729.01</td></tr>
+            <tr><td class="mono">#47</td><td><a href="/states/kentucky/">Kentucky (KY)</a></td><td class="mono">13.54¢</td><td class="mono">$59.27</td><td class="mono">$711.66</td></tr>
+            <tr><td class="mono">#48</td><td><a href="/states/utah/">Utah (UT)</a></td><td class="mono">13.41¢</td><td class="mono">$58.70</td><td class="mono">$704.83</td></tr>
+            <tr><td class="mono">#49</td><td><a href="/states/louisiana/">Louisiana (LA)</a></td><td class="mono">13.33¢</td><td class="mono">$58.35</td><td class="mono">$700.62</td></tr>
+            <tr><td class="mono">#50</td><td><a href="/states/tennessee/">Tennessee (TN)</a></td><td class="mono">13.29¢</td><td class="mono">$58.18</td><td class="mono">$698.52</td></tr>
+            <tr><td class="mono">#51</td><td><a href="/states/nevada/">Nevada (NV)</a></td><td class="mono">13.25¢</td><td class="mono">$58.00</td><td class="mono">$696.42</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>How much does a 1.5 HP pool pump cost to run per month?</summary><p>At 1,800 W × 8 hrs/day (437.8 kWh/month), it costs ~$79.54/mo at the 18.17¢/kWh U.S. EIA avg, ~$58.00/mo in Nevada, and ~$135.09/mo in California (30.86¢/kWh).</p></details>
+      <details class="faq-item" ><summary>How fast does a variable-speed pool pump pay back?</summary><p>Dropping from 438 kWh/mo (single-speed) to ~109 kWh/mo (VS) saves ~329 kWh/mo: ~$60/mo ($717/yr) at U.S. avg rates or ~$101/mo ($1,218/yr) in CA—paying back a $900–$1,400 VS unit in ~1–2 years.</p></details>
+      <details class="faq-item" ><summary>Should I run my pool pump during the day or at night?</summary><p>Under flat rates, midday warmth slightly helps chlorine efficiency and UV balance; under TOU rates (4–9 PM peak), shift 100% of filtration to off-peak night or morning super off-peak windows.</p></details>
+
+      <h2>Sources, Limitations &amp; Related Guides</h2>
+      <p>Formula: <code>Monthly kWh = (Watts ÷ 1,000) × (Duty Cycle % ÷ 100) × Daily Hours × Billing Days</code>. Actual utility bills add fixed monthly customer charges, seasonal/tiered blocks, and taxes not reflected in standalone per-kWh appliance estimates.</p>
+      <ul>
+        <li>U.S. EIA Electric Power Monthly Table 5.6.A (Sep 2026)</li><li>U.S. DOE Dedicated-Purpose Pool Pump Standards (10 CFR Part 431) &amp; Affinity Law</li>
+        <li><a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">Model Pool Pump + EV Off-Peak Shifting</a></li>
+      </ul>
+
+      <h2>More 2026 Appliance Calculators</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/appliances/space-heater/"><h3>1,500W Space Heater</h3><p>201 kWh/mo · $36.46/mo avg (1,500 W)</p></a>
+        <a class="guide-card" href="/appliances/heat-pump/"><h3>Central Heat Pump (3-Ton)</h3><p>292 kWh/mo · $53.03/mo avg (3,200 W)</p></a>
+        <a class="guide-card" href="/appliances/window-ac/"><h3>Window / Portable AC</h3><p>146 kWh/mo · $26.51/mo avg (1,200 W)</p></a>
+        <a class="guide-card" href="/appliances/dehumidifier/"><h3>Dehumidifier (50-Pint)</h3><p>124 kWh/mo · $22.62/mo avg (650 W)</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · <a href="/appliances/">All Appliance Calculators</a> · <a href="/states/">50 States</a></div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/appliance_calc.js"></script>
+</body>
+</html>
