@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indiana Electricity Cost Calculator (2026): 17.05¢/kWh EIA Rate, EV &amp; Heat Pump COP</title>
+  <meta name="description" content="Calculate Indiana electric bills using official Sep 2026 U.S. EIA rates (17.05¢/kWh, #23/51). 900 kWh costs $153.45/mo; 1,500W space heater $34.21/mo; Heat Pump Break-Even COP 3.54 vs. gas." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/states/indiana/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/states/indiana/" />
+  <meta property="og:title" content="Indiana Electricity Cost Calculator (2026): 17.05¢/kWh EIA Rate, EV &amp; Heat Pump COP" />
+  <meta property="og:description" content="Calculate Indiana electric bills using official Sep 2026 U.S. EIA rates (17.05¢/kWh, #23/51). 900 kWh costs $153.45/mo; 1,500W space heater $34.21/mo; Heat Pump Break-Even COP 3.54 vs. gas." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Indiana Electricity Cost Calculator (2026): 17.05¢/kWh EIA Rate, EV &amp; Heat Pump COP" />
+  <meta name="twitter:description" content="Calculate Indiana electric bills using official Sep 2026 U.S. EIA rates (17.05¢/kWh, #23/51). 900 kWh costs $153.45/mo; 1,500W space heater $34.21/mo; Heat Pump Break-Even COP 3.54 vs. gas." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Indiana Electricity Cost & Heat Pump Break-Even Calculator (2026)", "url": "https://suyoi-prog.github.io/states/indiana/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate Indiana electric bills using official Sep 2026 U.S. EIA rates (17.05¢/kWh, #23/51). 900 kWh costs $153.45/mo; 1,500W space heater $34.21/mo; Heat Pump Break-Even COP 3.54 vs. gas."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "50-State Electricity Rates", "item": "https://suyoi-prog.github.io/states/"}, {"@type": "ListItem", "position": 3, "name": "Indiana", "item": "https://suyoi-prog.github.io/states/indiana/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the average residential electricity rate in Indiana in late 2026?", "acceptedAnswer": {"@type": "Answer", "text": "According to U.S. EIA Electric Power Monthly Table 5.6.A (September 2026 preliminary data), the average residential electricity price in Indiana is 17.05 cents per kWh (+0.4% compared to 16.99 cents in September 2025), ranking #23 highest out of 51 U.S. jurisdictions."}}, {"@type": "Question", "name": "How much does a 1,500W space heater cost per month in Indiana?", "acceptedAnswer": {"@type": "Answer", "text": "Running one 1,500W space heater 8 hours per day at a realistic 55% thermostat duty cycle uses 200.64 kWh per month, which costs about $34.21 per month at Indiana's 17.05¢/kWh average rate."}}, {"@type": "Question", "name": "Is a heat pump cheaper than a natural gas furnace in Indiana?", "acceptedAnswer": {"@type": "Answer", "text": "Using Indiana's EIA residential benchmarks (17.05¢/kWh electricity vs. $1.13/therm natural gas), a heat pump needs a seasonal COP above 3.54 to beat an 80% AFUE gas furnace, or above 4.20 to beat a 95% AFUE condensing furnace."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Indiana calculator</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/states/" aria-current="page">50 States</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">Heating Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / <a href="/states/">50-State Rates</a> / Indiana (IN)</div>
+
+    <section class="content-section" style="margin-top:8px;">
+      <h1>Indiana Electricity Cost Calculator &amp; 2026 EIA Rate Breakdown (17.05¢/kWh)</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        Verified Dec 21, 2026 · Sources: U.S. EIA Table 5.6.A (Sep 2026 &amp; Sep 2025) &amp; EIA Residential Natural Gas Annual Prices ($11.71/Mcf)
+      </p>
+      <p>In September 2026, residential electricity in <strong>Indiana</strong> averaged <strong>17.05¢/kWh</strong> (6.2% below the 18.17¢/kWh U.S. average), ranking <strong>#23 highest</strong> (#29 cheapest) among all 50 U.S. states and Washington, D.C. Rates were up 0.4% year-over-year from 16.99¢/kWh in September 2025.</p>
+
+      <div class="kpi-grid" style="margin:18px 0;">
+        <div class="kpi-card">
+          <div class="kpi-label">Indiana Residential Rate</div>
+          <div class="kpi-value mono">17.05¢/kWh</div>
+          <div class="kpi-sub">Sep 2026 EIA (+0.4% vs. Sep 2025)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">900 kWh Monthly Bill</div>
+          <div class="kpi-value mono">$153.45</div>
+          <div class="kpi-sub">-$10.08/mo vs. U.S. avg ($163.53)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">1,500W Space Heater</div>
+          <div class="kpi-value mono">$34.21/mo</div>
+          <div class="kpi-sub">8 hrs/day @ 55% duty (200.6 kWh)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Heat Pump Break-Even COP</div>
+          <div class="kpi-value mono">COP 3.54</div>
+          <div class="kpi-sub">vs. 80% gas @ $1.13/th (95%: 4.20)</div>
+        </div>
+      </div>
+
+      <h2>Interactive Indiana Bill, Space Heater, EV &amp; Heat Pump Calculator</h2>
+      <p>Adjust any field below to match your actual Indiana utility bill—every calculation runs locally in your browser:</p>
+      <div id="state-quick-calc" data-state-code="in" class="card" style="padding:18px;margin-top:12px;">
+        <div class="form-grid">
+          <label>Electricity Rate (¢/kWh)
+            <input id="sc-rate" type="number" step="0.01" min="1" max="150" value="17.05" />
+          </label>
+          <label>Monthly Usage (kWh)
+            <input id="sc-kwh" type="number" step="10" min="0" max="15000" value="900" />
+          </label>
+          <label>1,500W Heater Hours / Day
+            <input id="sc-heater-hrs" type="number" step="0.5" min="0" max="24" value="8" />
+          </label>
+          <label>Heater Duty Cycle (%)
+            <input id="sc-heater-duty" type="number" step="5" min="0" max="100" value="55" />
+          </label>
+          <label>EV Monthly Miles (29 kWh/100mi)
+            <input id="sc-ev-miles" type="number" step="50" min="0" max="6000" value="1000" />
+          </label>
+          <label>Natural Gas ($/therm)
+            <input id="sc-gas" type="number" step="0.01" min="0.2" max="15" value="1.13" />
+          </label>
+          <label>Gas Furnace AFUE (%)
+            <input id="sc-afue" type="number" step="1" min="50" max="99" value="80" />
+          </label>
+          <label>Heat Pump Seasonal COP
+            <input id="sc-cop" type="number" step="0.1" min="1.0" max="6.0" value="3.0" />
+          </label>
+        </div>
+        <p id="sc-error" class="error-banner" hidden></p>
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Estimated Monthly Bill</div>
+            <div id="sc-out-bill" class="kpi-value mono">$153.45</div>
+            <div id="sc-out-annual" class="kpi-sub">$1,841.40 / year</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">1,500W Space Heater Cost</div>
+            <div id="sc-out-heater" class="kpi-value mono" style="font-size:1.1rem;">$34.21 / mo</div>
+            <div class="kpi-sub">Thermostat-adjusted draw</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">EV Home Charging (Wall kWh)</div>
+            <div id="sc-out-ev" class="kpi-value mono" style="font-size:1.05rem;">$54.94 L2 vs. $60.30 L1 / mo</div>
+            <div class="kpi-sub">10% L2 vs. 18% L1 AC-to-DC loss</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Break-Even Heat Pump COP</div>
+            <div id="sc-out-cop" class="kpi-value mono">COP 3.54</div>
+            <div id="sc-out-verdict" class="kpi-sub">Calculated for 60 useful therms/mo</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
+          <a id="sc-full-heating-link" class="btn btn-primary" href="/?tab=heating&elec=17.05&gas=1.13&afue=80&cop=3.0&therms=60">Open Indiana in Full Heating Simulator →</a>
+          <a class="btn btn-secondary" href="/">Compare Flat-Rate vs. 4–9 PM TOU Whole-Home →</a>
+        </div>
+      </div>
+
+      <h2>Indiana Monthly Bill &amp; Appliance Benchmarks (Sep 2026 EIA)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Household Scenario</th>
+              <th>Monthly kWh</th>
+              <th>Indiana (17.05¢)</th>
+              <th>U.S. Avg (18.17¢)</th>
+              <th>Difference vs. U.S.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Small Apartment (500 kWh)</td><td class="mono">500 kWh</td><td class="mono">$85.25</td><td class="mono">$90.85</td><td class="mono">-5.60</td></tr>
+            <tr><td>Typical Home (900 kWh)</td><td class="mono">900 kWh</td><td class="mono">$153.45</td><td class="mono">$163.53</td><td class="mono">-10.08</td></tr>
+            <tr><td>All-Electric / WFH Home (1,200 kWh)</td><td class="mono">1,200 kWh</td><td class="mono">$204.60</td><td class="mono">$218.04</td><td class="mono">-13.44</td></tr>
+            <tr><td>High-Load / EV + HVAC (1,500 kWh)</td><td class="mono">1,500 kWh</td><td class="mono">$255.75</td><td class="mono">$272.55</td><td class="mono">-16.80</td></tr>
+            <tr><td>1,500W Space Heater (8h/d @ 55% duty)</td><td class="mono">200.6 kWh</td><td class="mono">$34.21</td><td class="mono">$36.46</td><td class="mono">-2.25</td></tr>
+            <tr><td>EV Level 2 Home Charging (1,000 mi/mo, 10% loss)</td><td class="mono">322.2 kWh</td><td class="mono">$54.94</td><td class="mono">$58.55</td><td class="mono">-3.61</td></tr>
+            <tr><td>EV Level 1 Outlet Charging (1,000 mi/mo, 18% loss)</td><td class="mono">353.7 kWh</td><td class="mono">$60.30</td><td class="mono">$64.26</td><td class="mono">-3.96</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Heat Pump vs. Natural Gas Furnace in Indiana</h2>
+      <p>Indiana's electricity-to-gas spread (17.05¢/kWh vs. $1.13/therm natural gas) creates a steep <strong>Break-Even COP of 3.54</strong> against an 80% AFUE furnace (<strong>COP 4.20</strong> vs. 95% AFUE). Unless you have rooftop solar, a utility heat-pump rate discount, or propane/fuel oil instead of piped natural gas, natural gas typically costs less per delivered BTU in deep winter.</p>
+      <ul>
+        <li><strong>Equal-heat winter month (60 useful therms = 1,758 kWh thermal):</strong> Heat pump at COP 3.0 costs <strong>$99.94/mo</strong>, an 80% AFUE gas furnace costs <strong>$84.75/mo</strong>, and portable electric space heaters (COP 1.0) cost <strong>$299.81/mo</strong>.</li>
+        <li><strong>Commercial &amp; Industrial EIA context (Indiana, Sep 2026):</strong> Commercial averaged 14.37¢/kWh and industrial averaged 9.41¢/kWh.</li>
+      </ul>
+
+      <h2>How Indiana Compares Across East North Central</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State (East North Central)</th>
+              <th>Sep 2026 Rate</th>
+              <th>YoY Change</th>
+              <th>900 kWh Bill</th>
+              <th>EIA Gas $/th</th>
+              <th>Break-Even COP (80%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/states/michigan/">Michigan</a></td><td class="mono">23.17¢</td><td class="mono">+9.2%</td><td class="mono">$208.53</td><td class="mono">$1.06/th</td><td class="mono">COP 5.12</td></tr>
+            <tr><td><a href="/states/wisconsin/">Wisconsin</a></td><td class="mono">19.42¢</td><td class="mono">+4.2%</td><td class="mono">$174.78</td><td class="mono">$1.03/th</td><td class="mono">COP 4.42</td></tr>
+            <tr><td><a href="/states/illinois/">Illinois</a></td><td class="mono">19.14¢</td><td class="mono">+0.7%</td><td class="mono">$172.26</td><td class="mono">$1.08/th</td><td class="mono">COP 4.16</td></tr>
+            <tr><td><a href="/states/ohio/">Ohio</a></td><td class="mono">19.09¢</td><td class="mono">+8.9%</td><td class="mono">$171.81</td><td class="mono">$1.34/th</td><td class="mono">COP 3.34</td></tr>
+            <tr><td><strong>Indiana (Current)</strong></td><td class="mono">17.05¢</td><td class="mono">+0.4%</td><td class="mono">$153.45</td><td class="mono">$1.13/th</td><td class="mono">COP 3.54</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Important Limitations &amp; Data Sources</h2>
+      <p>
+        EIA residential prices are statewide sales-weighted all-in averages (supply + delivery + customer fees spread across billed kWh). Your exact utility tariff in Indiana may include separate fixed monthly customer charges, tiered usage blocks, seasonal summer/winter rate changes, or Time-of-Use (TOU) peak windows. Always verify your marginal ¢/kWh from your latest PDF bill.
+      </p>
+      <ul>
+        <li>Electricity: <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" rel="noopener noreferrer" target="_blank">U.S. EIA Electric Power Monthly Table 5.6.A (September 2026 &amp; September 2025)</a></li>
+        <li>Natural Gas: <a href="https://www.eia.gov/dnav/ng/ng_pri_sum_a_EPG0_PRS_DMcf_a.htm" rel="noopener noreferrer" target="_blank">U.S. EIA Residential Natural Gas Prices by State (2025 Annual Final, converted at 10.38 therms/Mcf)</a></li>
+        <li>Related Guides: <a href="/guides/space-heater-vs-heat-pump-vs-gas-2026/">2026 Winter Heating Cost Guide</a> · <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">EV TOU vs. Flat Rate Guide</a> · <a href="/guides/ev-level-1-vs-level-2-charging-cost-2026/">EV Level 1 vs. Level 2 Guide</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · <a href="/states/">All 50 States &amp; D.C.</a></div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/state_calc.js"></script>
+</body>
+</html>
