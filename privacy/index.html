@@ -29,7 +29,7 @@
     <div class="breadcrumb"><a href="/">WattLedger Home</a> / Privacy Policy</div>
     <article class="content-section" style="margin-top:8px;">
       <h1>Privacy Policy</h1>
-      <p style="color:var(--muted);font-size:0.9rem;">Effective date: December 20, 2026</p>
+      <p style="color:var(--muted);font-size:0.9rem;">Effective date: December 20, 2026 · Last updated: December 21, 2026</p>
 
       <h2>1. Client-Side Calculation &amp; No Sensitive Inputs</h2>
       <p>
@@ -41,10 +41,16 @@
         If you click <strong>Save Home Profile</strong>, your chosen wattages and rate inputs are stored exclusively in your own browser's <code>localStorage</code> so you can revisit them later. You can delete saved profiles at any time using the <strong>×</strong> button on each saved chip or by clearing your browser site data.
       </p>
 
-      <h2>3. Anonymous Usage Measurement</h2>
+      <h2>3. Anonymous Usage Measurement &amp; Regional Consent (Google Analytics 4)</h2>
       <p>
-        To fix broken flows and improve mobile usability, WattLedger may record minimal anonymous aggregate counts (such as page views, preset selections, and whether a calculation completed or encountered an error), without capturing raw numeric inputs or personally identifying data.
+        To diagnose broken flows, measure traffic sources, and improve mobile usability, WattLedger uses <strong>Google Analytics 4</strong> with <strong>Google Consent Mode v2</strong> and strict privacy guardrails:
       </p>
+      <ul>
+        <li><strong>Zero PII &amp; No Raw Bill Data:</strong> Only whitelisted aggregate events (such as page views, preset selections, and whether a simulation started, completed, or errored) are transmitted. Your entered utility rates, wattages, and bill totals are never sent.</li>
+        <li><strong>Advertising Signals Disabled Globally:</strong> Google Signals, ad personalization, and all advertising storage flags (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) are strictly set to <code>denied</code> by default across all visitors.</li>
+        <li><strong>EEA, UK &amp; Switzerland Visitors:</strong> Analytics storage (<code>analytics_storage</code>) is also set to <code>denied</code> by default so no analytics cookies are written without consent.</li>
+        <li><strong>Browser Opt-Out Signals (GPC / DNT):</strong> If your browser sends Global Privacy Control (<code>navigator.globalPrivacyControl</code>) or Do Not Track (<code>DNT=1</code>), WattLedger automatically defaults analytics storage to <code>denied</code>. You can also opt out via the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer" target="_blank">Google Analytics Opt-out Browser Add-on</a>.</li>
+      </ul>
 
       <h2>4. Advertising, Cookies &amp; Regional Consent (EEA / UK / Switzerland / U.S. States)</h2>
       <p>

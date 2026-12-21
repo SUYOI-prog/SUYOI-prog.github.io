@@ -3,11 +3,14 @@
  * NEVER collects raw user numbers, addresses, emails, or PII.
  * Records only whitelisted aggregate funnel transitions (calc_started, calc_completed, preset_selected, etc.).
  *
- * Provider selection (APR-008):
- * - Primary (Recommended): Google Analytics 4 (GA4_MEASUREMENT_ID) with Google Consent Mode v2 defaulting
- *   all storage/ad signals to 'denied' (cookieless pings until/unless explicit consent is granted).
- * - Secondary: PostHog Cloud Free (POSTHOG_PROJECT_TOKEN) with cookieless_mode: 'always' and person_profiles: 'never'.
- * - When both IDs are empty, emits ZERO external network requests.
+ * Provider selection (APR-008 Option A):
+ * - Primary: Google Analytics 4 (GA4_MEASUREMENT_ID) with Regional Google Consent Mode v2:
+ *   1) All advertising signals (`ad_storage`, `ad_user_data`, `ad_personalization`) are strictly 'denied' globally.
+ *   2) All 32 EEA + UK + Switzerland regions have `analytics_storage: 'denied'` by default (zero analytics cookies).
+ *   3) Browser Global Privacy Control (GPC) and Do Not Track (DNT) signals also default `analytics_storage` to 'denied'.
+ *   4) Non-EEA visitors without GPC/DNT allow first-party aggregate measurement so GA4 standard & Data API v1 reports
+ *      accurately track referral channels and calculator completion rates from Visitor #1.
+ * - Secondary fallback: PostHog Cloud Free (`cookieless_mode: 'always'`, `person_profiles: 'never'`).
  */
 import { SITE_CONFIG } from "./config.js";
 
@@ -23,6 +26,13 @@ const ALLOWED_EVENTS = new Set([
   "summary_copied",
   "heating_share_copied",
   "calc_error"
+]);
+
+export const EEA_UK_CH_REGIONS = Object.freeze([
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR",
+  "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU",
+  "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+  "GB", "CH"
 ]);
 
 let analyticsBootstrapped = false;
@@ -41,12 +51,36 @@ export function getActiveAnalyticsProvider(config = SITE_CONFIG) {
   return "none";
 }
 
-export function buildGa4ConsentDefaults() {
+export function browserSignalsOptOut() {
+  try {
+    if (typeof navigator === "undefined") return false;
+    return (
+      navigator.globalPrivacyControl === true ||
+      navigator.doNotTrack === "1" ||
+      (typeof window !== "undefined" && window.doNotTrack === "1")
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function buildGa4GlobalConsentDefaults(optOutSignal = false) {
+  return {
+    ad_storage: "denied",
+    analytics_storage: optOutSignal ? "denied" : "granted",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    wait_for_update: 500
+  };
+}
+
+export function buildGa4EeaConsentDefaults() {
   return {
     ad_storage: "denied",
     analytics_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
+    region: [...EEA_UK_CH_REGIONS],
     wait_for_update: 500
   };
 }
@@ -106,6 +140,7 @@ export function detectSourceGroup() {
     if (host.includes("pinterest.")) return "pinterest";
     if (host.includes("t.co") || host.includes("x.com") || host.includes("twitter.")) return "x";
     if (host.includes("heatinghelp.")) return "heatinghelp";
+    if (host.includes("ycombinator.")) return "hackernews";
     return "referral";
   } catch {
     return "direct";
@@ -127,8 +162,9 @@ export function initAnonymousAnalytics() {
     }
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-    // Google Consent Mode v2: default denied before loading gtag.js
-    window.gtag("consent", "default", buildGa4ConsentDefaults());
+    // Regional Google Consent Mode v2: set global defaults + stricter EEA/UK/CH defaults BEFORE loading gtag.js
+    window.gtag("consent", "default", buildGa4GlobalConsentDefaults(browserSignalsOptOut()));
+    window.gtag("consent", "default", buildGa4EeaConsentDefaults());
     window.gtag("js", new Date());
     window.gtag("config", measurementId, {
       anonymize_ip: true,
