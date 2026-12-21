@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPL Rate Plan &amp; TOU Calculator (2026) — Compare Peak, Off-Peak &amp; Bills</title>
+  <meta name="description" content="Compare FPL (Florida Power &amp; Light) 2026 residential rate plans side by side (RS-1 eff. Oct–Dec 2026 | RTR-1 rider indicative all-in (~26¢ / ~9¢)). Calculate monthly bills, fixed charges, baseline credits, break-even peak %, and EV/heat-pump savings." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/utilities/fpl/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/utilities/fpl/" />
+  <meta property="og:title" content="FPL 2026 Rate Plan &amp; TOU Calculator — WattLedger" />
+  <meta property="og:description" content="Interactive local calculator comparing FPL 2026 plans, fixed charges, and load-shifting break-even math." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WattLedger FPL (Florida Power & Light) 2026 Rate Plan Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compare FPL (Florida Power & Light) 2026 residential rate plans, peak/off-peak windows, fixed charges, and EV/heat-pump savings locally in your browser."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is FPL's real RS-1 cost per kWh in late 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Before taxes and local franchise fees, FPL RS-1 charges $10.52/month plus 12.258¢/kWh for the first 1,000 kWh and 14.258¢/kWh above 1,000 kWh (base + fuel + storm protection + environmental + conservation + capacity − transition credit)."}}, {"@type": "Question", "name": "What percentage of usage must be off-peak for FPL RTR-1 to save money?", "acceptedAnswer": {"@type": "Answer", "text": "With indicative all-in rates near 26¢ peak / 9¢ off-peak versus ~12.3¢–14.3¢ RS-1, households typically must keep 74%–81% of total consumption outside peak hours (i.e., ≤19%–26% peak share)."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Utility Rate Calculators", "item": "https://suyoi-prog.github.io/utilities/"}, {"@type": "ListItem", "position": 3, "name": "FPL", "item": "https://suyoi-prog.github.io/utilities/fpl/"}]}</script>
+  <style>.badge-win{display:inline-block;background:#0f766e;color:#fff;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:middle;}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/utilities/" aria-current="page">Utilities</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / <a href="/utilities/">Utilities</a> / FPL</div>
+    <section class="content-section" style="margin-top:8px;">
+      <h1>FPL (Florida Power &amp; Light) — 2026 Rate Plan &amp; TOU Calculator</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        <strong>2026 Tariff Snapshot</strong> · Verified Dec 21, 2026 · RS-1 eff. Oct–Dec 2026 | RTR-1 rider indicative all-in (~26¢ / ~9¢) · ~5.7M electric accounts (Eastern, Southern &amp; SW Florida)
+      </p>
+      <p style="background:rgba(15,118,110,0.06);border-left:3px solid #0f766e;padding:10px 14px;font-size:0.9rem;border-radius:4px;">
+        <strong>Data &amp; Non-Affiliation Note:</strong> RS-1 reflects itemized Oct–Dec 2026 tariff rates (First 1,000 kWh: 7.865¢ base + 2.893¢ fuel + 0.995¢ storm + 0.345¢ env + 0.148¢ cons + 0.052¢ cap − 0.040¢ transition = 12.258¢/kWh; Above 1,000 kWh: 14.258¢/kWh). RTR-1 uses FPL&#x27;s published ~26¢ on-peak / ~9¢ off-peak indicative bundled comparison (excludes taxes &amp; franchise fees; verify monthly fuel adjustments).
+      </p>
+
+      <h2>Interactive Monthly Bill &amp; Break-Even Calculator</h2>
+      <div id="utility-calc" class="card" style="padding:18px;margin-top:12px;">
+        <div class="form-grid">
+          <label>Billing Season
+            <select id="uc-season">
+              <option value="winter" selected>Winter (Nov–Mar)</option>
+              <option value="summer">Summer (Apr–Oct)</option>
+            </select>
+          </label>
+          <label>Home Monthly Usage (excl. EV, kWh)
+            <input id="uc-kwh" type="number" step="25" min="0" max="15000" value="1150" />
+          </label>
+          <label>First Tier Block (1,000 kWh/mo on RS-1)
+            <input id="uc-baseline" type="number" step="10" min="0" max="5000" value="1000" />
+          </label>
+          <label>Home Usage During Peak (%)
+            <input id="uc-peak-pct" type="number" step="1" min="0" max="100" value="30" />
+          </label>
+          <label>EV Charging Shifted Off-Peak (kWh/mo)
+            <input id="uc-ev-kwh" type="number" step="10" min="0" max="5000" value="0" />
+          </label>
+        </div>
+        <p id="uc-error" class="error-banner" hidden></p>
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Lowest-Cost Plan</div>
+            <div id="uc-out-winner" class="kpi-value" style="font-size:1.15rem;">—</div>
+            <div id="uc-out-winner-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Savings vs. Next Plan</div>
+            <div id="uc-out-savings" class="kpi-value mono">—</div>
+            <div id="uc-out-savings-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Break-Even Threshold</div>
+            <div id="uc-out-breakeven" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Load-Shift Leverage</div>
+            <div id="uc-out-shift" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan &amp; Peak Window</th>
+                <th>Monthly Bill</th>
+                <th>Eff. ¢/kWh</th>
+                <th>vs. Cheapest</th>
+                <th>Baseline Credit</th>
+              </tr>
+            </thead>
+            <tbody id="uc-plan-tbody"></tbody>
+          </table>
+        </div>
+        <p class="kpi-sub" style="margin-top:8px;">Fixed charge baseline: $10.52/mo base customer charge (before Florida gross receipts tax ~2.6% and municipal franchise fees ~6%).</p>
+        <p class="cta-row" style="margin-bottom:0;">
+          <a class="btn-primary" href="/">Stack Specific Appliances in Whole-Home Simulator &rarr;</a>
+          <a class="btn-secondary" href="/states/florida/">Open Florida EIA Calculator &rarr;</a>
+        </p>
+      </div>
+
+      <h2>2026 Tariff Schedule Snapshot</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rate Schedule</th>
+              <th>Peak / Discount Hours</th>
+              <th>Summer Rates</th>
+              <th>Winter Rates</th>
+              <th>Fixed / Mo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>RS-1 Standard (Inclining Block)</strong><br/><span class='kpi-sub'>Default residential service</span></td><td>None (12.258¢ first 1,000 kWh; 14.258¢ over 1,000 kWh)</td><td class='mono'>12.26¢ (Tier 1) / 14.26¢ (Tier 2)</td><td class='mono'>12.26¢ (Tier 1) / 14.26¢ (Tier 2)</td><td class='mono'>$10.52</td></tr>
+            <tr><td><strong>RTR-1 Time-of-Use Rider (est.)</strong><br/><span class='kpi-sub'>Opt-in residential TOU (12-mo term)</span></td><td>Apr–Oct wkdays 12–9 PM; Nov–Mar wkdays 6–10 AM &amp; 6–10 PM; weekends off-peak</td><td class='mono'>26.00¢ pk / 9.00¢ off</td><td class='mono'>26.00¢ pk / 9.00¢ off</td><td class='mono'>$10.52</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Key Takeaways for FPL Customers</h2>
+      <ul>
+        <li>FPL&#x27;s RTR-1 break-even threshold is unusually demanding: because summer peak spans 9 weekday hours (12–9 PM) during peak Florida AC demand, you generally need ~74%–80%+ of monthly kWh off-peak for RTR-1 to beat RS-1.</li>
+        <li>Every kWh above 1,000/month on RS-1 carries a +2.000¢/kWh step-up (+1¢ base + +1¢ fuel = 14.258¢ vs. 12.258¢ before taxes/franchise fees).</li>
+        <li>EV drivers who charge at home can evaluate FPL EVolution Home (RS-2EV), a separate charger-metered add-on (~6.6¢ off-peak / ~27.5¢ on-peak with fuel, plus $36/mo or $27/mo with existing 240V circuit)—while keeping the rest of the home on RS-1.</li>
+        <li>Remember Florida gross receipts tax (~2.6%) and local franchise fees (~6%) add roughly ~8.5%–10% on top of pre-tax tariff subtotals.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>What is FPL&#x27;s real RS-1 cost per kWh in late 2026?</summary><p>Before taxes and local franchise fees, FPL RS-1 charges $10.52/month plus 12.258¢/kWh for the first 1,000 kWh and 14.258¢/kWh above 1,000 kWh (base + fuel + storm protection + environmental + conservation + capacity − transition credit).</p></details>
+      <details class="faq-item"><summary>What percentage of usage must be off-peak for FPL RTR-1 to save money?</summary><p>With indicative all-in rates near 26¢ peak / 9¢ off-peak versus ~12.3¢–14.3¢ RS-1, households typically must keep 74%–81% of total consumption outside peak hours (i.e., ≤19%–26% peak share).</p></details>
+
+      <h2>Sources &amp; Limitations</h2>
+      <p>Independent educational rate comparison compiled from published utility tariffs and regulatory advisories as of December 2026. Rates vary by baseline territory, CCA/municipal aggregator supply, taxes, and seasonal resets; confirm exact schedules on your utility bill before switching plans.</p>
+      <ul>
+        <li>FPL Residential Rates and Clauses PDF (RS-1 / RTR-1, eff. Jan–Oct 2026; itemized Dec 2026)</li>
+        <li>FPL Time-of-Use (RTR-1) &amp; EVolution Home (RS-2EV) published rate advisories</li>
+        <li>U.S. EIA Electric Power Monthly Table 5.6.A (FL avg 14.74¢/kWh, Sep 2026)</li>
+        <li>Not affiliated with FPL (Florida Power &amp; Light). Taxes, local utility users fees, climate credits, and third-party generation charges may differ.</li>
+      </ul>
+
+      <h2>Compare Other Major U.S. Utilities</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/utilities/pge/"><h3>PG&amp;E</h3><p>California · Effective Jun 1, 2026 (Advice 7921-E bundled; Base Charge eff. Mar 1, 2026)</p></a>
+        <a class="guide-card" href="/utilities/sce/"><h3>SCE</h3><p>California · Effective Oct 1, 2026 (bundled energy + ~$24.15/mo Base Charge)</p></a>
+        <a class="guide-card" href="/utilities/sdge/"><h3>SDG&amp;E</h3><p>California · TOU-DR1 eff. Aug 1, 2026</p></a>
+        <a class="guide-card" href="/utilities/eversource-ma/"><h3>Eversource MA</h3><p>Massachusetts · Delivery eff. Jul 1, 2026</p></a>
+        <a class="guide-card" href="/utilities/national-grid-ma/"><h3>National Grid MA</h3><p>Massachusetts · Delivery eff. Nov 1, 2026 (M.D.P.U. No. 1-26-J)</p></a>
+        <a class="guide-card" href="/utilities/con-edison/"><h3>Con Edison</h3><p>New York · 2026 indicative SC1 Rate I vs. Voluntary TOU (SC1 Rate II/III)</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · <a href="/utilities/">All Utility Calculators</a> · <a href="/states/">50 States</a></div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script id="utility-data-json" type="application/json">{"slug": "fpl", "name": "FPL (Florida Power & Light)", "short_name": "FPL", "state_code": "FL", "state_name": "Florida", "state_slug": "florida", "customers_note": "~5.7M electric accounts (Eastern, Southern & SW Florida)", "effective_label": "RS-1 eff. Oct–Dec 2026 | RTR-1 rider indicative all-in (~26¢ / ~9¢)", "verification_tier": "bundled_tariff_verified", "fixed_monthly_usd": 10.52, "fixed_note": "$10.52/mo base customer charge (before Florida gross receipts tax ~2.6% and municipal franchise fees ~6%).", "default_kwh": 1150, "default_baseline_kwh": 1000, "default_peak_pct": 30, "default_ev_kwh": 0, "baseline_label": "First Tier Block (1,000 kWh/mo on RS-1)", "has_seasons": true, "summer_months_label": "Summer (Apr–Oct)", "winter_months_label": "Winter (Nov–Mar)", "peak_window_label": "RTR-1: Apr–Oct wkdays 12–9 PM | Nov–Mar wkdays 6–10 AM & 6–10 PM", "rate_accuracy_note": "RS-1 reflects itemized Oct–Dec 2026 tariff rates (First 1,000 kWh: 7.865¢ base + 2.893¢ fuel + 0.995¢ storm + 0.345¢ env + 0.148¢ cons + 0.052¢ cap − 0.040¢ transition = 12.258¢/kWh; Above 1,000 kWh: 14.258¢/kWh). RTR-1 uses FPL's published ~26¢ on-peak / ~9¢ off-peak indicative bundled comparison (excludes taxes & franchise fees; verify monthly fuel adjustments).", "plans": [{"id": "rs1-tiered", "name": "RS-1 Standard (Inclining Block)", "type": "tiered", "eligibility": "Default residential service", "peak_hours": "None (12.258¢ first 1,000 kWh; 14.258¢ over 1,000 kWh)", "fixed_monthly_usd": 10.52, "tier1_cents": 12.258, "tier2_cents": 14.258, "tier1_cap_source": "baseline"}, {"id": "rtr1-tou", "name": "RTR-1 Time-of-Use Rider (est.)", "type": "tou", "eligibility": "Opt-in residential TOU (12-mo term)", "peak_hours": "Apr–Oct wkdays 12–9 PM; Nov–Mar wkdays 6–10 AM & 6–10 PM; weekends off-peak", "fixed_monthly_usd": 10.52, "baseline_credit_cents": 0.0, "baseline_cap_mult": 1.0, "summer": {"peak_cents": 26.0, "offpeak_cents": 9.0}, "winter": {"peak_cents": 26.0, "offpeak_cents": 9.0}}], "key_insights": ["FPL's RTR-1 break-even threshold is unusually demanding: because summer peak spans 9 weekday hours (12–9 PM) during peak Florida AC demand, you generally need ~74%–80%+ of monthly kWh off-peak for RTR-1 to beat RS-1.", "Every kWh above 1,000/month on RS-1 carries a +2.000¢/kWh step-up (+1¢ base + +1¢ fuel = 14.258¢ vs. 12.258¢ before taxes/franchise fees).", "EV drivers who charge at home can evaluate FPL EVolution Home (RS-2EV), a separate charger-metered add-on (~6.6¢ off-peak / ~27.5¢ on-peak with fuel, plus $36/mo or $27/mo with existing 240V circuit)—while keeping the rest of the home on RS-1.", "Remember Florida gross receipts tax (~2.6%) and local franchise fees (~6%) add roughly ~8.5%–10% on top of pre-tax tariff subtotals."], "faqs": [{"q": "What is FPL's real RS-1 cost per kWh in late 2026?", "a": "Before taxes and local franchise fees, FPL RS-1 charges $10.52/month plus 12.258¢/kWh for the first 1,000 kWh and 14.258¢/kWh above 1,000 kWh (base + fuel + storm protection + environmental + conservation + capacity − transition credit)."}, {"q": "What percentage of usage must be off-peak for FPL RTR-1 to save money?", "a": "With indicative all-in rates near 26¢ peak / 9¢ off-peak versus ~12.3¢–14.3¢ RS-1, households typically must keep 74%–81% of total consumption outside peak hours (i.e., ≤19%–26% peak share)."}], "sources": ["FPL Residential Rates and Clauses PDF (RS-1 / RTR-1, eff. Jan–Oct 2026; itemized Dec 2026)", "FPL Time-of-Use (RTR-1) & EVolution Home (RS-2EV) published rate advisories", "U.S. EIA Electric Power Monthly Table 5.6.A (FL avg 14.74¢/kWh, Sep 2026)"]}</script>
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/utility_calc.js"></script>
+</body>
+</html>

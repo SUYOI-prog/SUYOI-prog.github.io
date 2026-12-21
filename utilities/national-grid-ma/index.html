@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National Grid MA Rate Plan &amp; TOU Calculator (2026) — Compare Peak, Off-Peak &amp; Bills</title>
+  <meta name="description" content="Compare National Grid Massachusetts (MECO) 2026 residential rate plans side by side (Delivery eff. Nov 1, 2026 (M.D.P.U. No. 1-26-J) | Supply Aug 1, 2026–Jan 31, 2027). Calculate monthly bills, fixed charges, baseline credits, break-even peak %, and EV/heat-pump savings." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/utilities/national-grid-ma/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/utilities/national-grid-ma/" />
+  <meta property="og:title" content="National Grid MA 2026 Rate Plan &amp; TOU Calculator — WattLedger" />
+  <meta property="og:description" content="Interactive local calculator comparing National Grid MA 2026 plans, fixed charges, and load-shifting break-even math." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WattLedger National Grid Massachusetts (MECO) 2026 Rate Plan Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compare National Grid Massachusetts (MECO) 2026 residential rate plans, peak/off-peak windows, fixed charges, and EV/heat-pump savings locally in your browser."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is National Grid MA electricity over 41¢/kWh in late 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Since November 1, 2026, delivery alone is 24.405¢/kWh (including 3.965¢ for R-2 low-income assistance funding), added on top of 17.185¢/kWh fixed Basic Service supply—totaling 41.59¢/kWh plus a $10/month customer charge."}}, {"@type": "Question", "name": "How much cheaper is National Grid MA's Heat Pump Rate in winter?", "acceptedAnswer": {"@type": "Answer", "text": "From November 1 through April 30, eligible enrolled heat-pump homes pay 15.117¢/kWh for delivery (32.302¢/kWh all-in with Basic Service), saving 9.288¢/kWh vs. standard R-1."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Utility Rate Calculators", "item": "https://suyoi-prog.github.io/utilities/"}, {"@type": "ListItem", "position": 3, "name": "National Grid MA", "item": "https://suyoi-prog.github.io/utilities/national-grid-ma/"}]}</script>
+  <style>.badge-win{display:inline-block;background:#0f766e;color:#fff;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:middle;}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/utilities/" aria-current="page">Utilities</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / <a href="/utilities/">Utilities</a> / National Grid MA</div>
+    <section class="content-section" style="margin-top:8px;">
+      <h1>National Grid Massachusetts (MECO) — 2026 Rate Plan &amp; TOU Calculator</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        <strong>2026 Tariff Snapshot</strong> · Verified Dec 21, 2026 · Delivery eff. Nov 1, 2026 (M.D.P.U. No. 1-26-J) | Supply Aug 1, 2026–Jan 31, 2027 · ~1.3M electric accounts (Worcester, Merrimack Valley, North/South Shore)
+      </p>
+      <p style="background:rgba(15,118,110,0.06);border-left:3px solid #0f766e;padding:10px 14px;font-size:0.9rem;border-radius:4px;">
+        <strong>Data &amp; Non-Affiliation Note:</strong> Reflects National Grid MA R-1 delivery effective November 1, 2026 (24.405¢/kWh, up from 22.786¢ to fund expanded R-2 discounts), R-1HP winter delivery (15.117¢/kWh Nov–Apr), and fixed Basic Service supply (17.185¢/kWh through Jan 31, 2027). Income-eligible R-2 customers receive 32%–91% off total bills.
+      </p>
+
+      <h2>Interactive Monthly Bill &amp; Break-Even Calculator</h2>
+      <div id="utility-calc" class="card" style="padding:18px;margin-top:12px;">
+        <div class="form-grid">
+          <label>Billing Season
+            <select id="uc-season">
+              <option value="winter" selected>Winter (Nov–Apr)</option>
+              <option value="summer">Summer (May–Oct)</option>
+            </select>
+          </label>
+          <label>Home Monthly Usage (excl. EV, kWh)
+            <input id="uc-kwh" type="number" step="25" min="0" max="15000" value="850" />
+          </label>
+        </div>
+        <p id="uc-error" class="error-banner" hidden></p>
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Lowest-Cost Plan</div>
+            <div id="uc-out-winner" class="kpi-value" style="font-size:1.15rem;">—</div>
+            <div id="uc-out-winner-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Savings vs. Next Plan</div>
+            <div id="uc-out-savings" class="kpi-value mono">—</div>
+            <div id="uc-out-savings-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Break-Even Threshold</div>
+            <div id="uc-out-breakeven" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Load-Shift Leverage</div>
+            <div id="uc-out-shift" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan &amp; Peak Window</th>
+                <th>Monthly Bill</th>
+                <th>Eff. ¢/kWh</th>
+                <th>vs. Cheapest</th>
+                <th>Baseline Credit</th>
+              </tr>
+            </thead>
+            <tbody id="uc-plan-tbody"></tbody>
+          </table>
+        </div>
+        <p class="kpi-sub" style="margin-top:8px;">Fixed charge baseline: $10.00/mo residential customer charge. Basic Service resets Feb 1, 2027; town municipal aggregations often offer lower supply rates than 17.185¢/kWh.</p>
+        <p class="cta-row" style="margin-bottom:0;">
+          <a class="btn-primary" href="/">Stack Specific Appliances in Whole-Home Simulator &rarr;</a>
+          <a class="btn-secondary" href="/states/massachusetts/">Open Massachusetts EIA Calculator &rarr;</a>
+        </p>
+      </div>
+
+      <h2>2026 Tariff Schedule Snapshot</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rate Schedule</th>
+              <th>Peak / Discount Hours</th>
+              <th>Summer Rates</th>
+              <th>Winter Rates</th>
+              <th>Fixed / Mo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>R-1 Standard (Fixed Supply)</strong><br/><span class='kpi-sub'>Standard residential service</span></td><td>Flat all hours (24.405¢ deliv. + 17.185¢ fixed supply)</td><td class='mono'>41.590¢ flat</td><td class='mono'>41.590¢ flat</td><td class='mono'>$10.00</td></tr>
+            <tr><td><strong>Heat Pump Rate (Nov–Apr Discount)</strong><br/><span class='kpi-sub'>Enrolled residential heat pump households</span></td><td>Nov–Apr winter delivery drops to 15.117¢ (−9.288¢/kWh!)</td><td class='mono'>41.590¢ flat</td><td class='mono'>32.302¢ flat</td><td class='mono'>$10.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Key Takeaways for National Grid MA Customers</h2>
+      <ul>
+        <li>At 41.59¢/kWh all-in (43.26¢/kWh effective at 600 kWh including the $10 charge), National Grid MA R-1 is now ~5.6¢/kWh more expensive than Eversource Eastern MA (~35.96¢)—mostly due to 24.405¢ delivery charges.</li>
+        <li>National Grid&#x27;s winter Heat Pump Rate cuts delivery by 9.288¢/kWh (from 24.405¢ to 15.117¢/kWh) from November through April—saving ~$139/month for a 1,500 kWh winter heating bill.</li>
+        <li>Delivery charges rose +1.619¢/kWh on November 1, 2026 largely to expand Residential Assistance (R-2 discount funding from 2.389¢ to 3.965¢/kWh).</li>
+        <li>National Grid MA Basic Service supply resets on February 1, 2027—check your town&#x27;s municipal aggregation plan before assuming default supply.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>Why is National Grid MA electricity over 41¢/kWh in late 2026?</summary><p>Since November 1, 2026, delivery alone is 24.405¢/kWh (including 3.965¢ for R-2 low-income assistance funding), added on top of 17.185¢/kWh fixed Basic Service supply—totaling 41.59¢/kWh plus a $10/month customer charge.</p></details>
+      <details class="faq-item"><summary>How much cheaper is National Grid MA&#x27;s Heat Pump Rate in winter?</summary><p>From November 1 through April 30, eligible enrolled heat-pump homes pay 15.117¢/kWh for delivery (32.302¢/kWh all-in with Basic Service), saving 9.288¢/kWh vs. standard R-1.</p></details>
+
+      <h2>Sources &amp; Limitations</h2>
+      <p>Independent educational rate comparison compiled from published utility tariffs and regulatory advisories as of December 2026. Rates vary by baseline territory, CCA/municipal aggregator supply, taxes, and seasonal resets; confirm exact schedules on your utility bill before switching plans.</p>
+      <ul>
+        <li>Massachusetts Electric Company Summary of Rates (M.D.P.U. No. 1-26-J, eff. Nov 1, 2026)</li>
+        <li>National Grid MA Basic Service Residential Table (Aug 1, 2026–Jan 31, 2027)</li>
+        <li>Mass.gov Residential Electric Seasonal Heat Pump Rates (updated Oct 2026)</li>
+        <li>Not affiliated with National Grid Massachusetts (MECO). Taxes, local utility users fees, climate credits, and third-party generation charges may differ.</li>
+      </ul>
+
+      <h2>Compare Other Major U.S. Utilities</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/utilities/pge/"><h3>PG&amp;E</h3><p>California · Effective Jun 1, 2026 (Advice 7921-E bundled; Base Charge eff. Mar 1, 2026)</p></a>
+        <a class="guide-card" href="/utilities/sce/"><h3>SCE</h3><p>California · Effective Oct 1, 2026 (bundled energy + ~$24.15/mo Base Charge)</p></a>
+        <a class="guide-card" href="/utilities/sdge/"><h3>SDG&amp;E</h3><p>California · TOU-DR1 eff. Aug 1, 2026</p></a>
+        <a class="guide-card" href="/utilities/eversource-ma/"><h3>Eversource MA</h3><p>Massachusetts · Delivery eff. Jul 1, 2026</p></a>
+        <a class="guide-card" href="/utilities/con-edison/"><h3>Con Edison</h3><p>New York · 2026 indicative SC1 Rate I vs. Voluntary TOU (SC1 Rate II/III)</p></a>
+        <a class="guide-card" href="/utilities/fpl/"><h3>FPL</h3><p>Florida · RS-1 eff. Oct–Dec 2026</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · <a href="/utilities/">All Utility Calculators</a> · <a href="/states/">50 States</a></div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script id="utility-data-json" type="application/json">{"slug": "national-grid-ma", "name": "National Grid Massachusetts (MECO)", "short_name": "National Grid MA", "state_code": "MA", "state_name": "Massachusetts", "state_slug": "massachusetts", "customers_note": "~1.3M electric accounts (Worcester, Merrimack Valley, North/South Shore)", "effective_label": "Delivery eff. Nov 1, 2026 (M.D.P.U. No. 1-26-J) | Supply Aug 1, 2026–Jan 31, 2027", "verification_tier": "bundled_tariff_verified", "fixed_monthly_usd": 10.0, "fixed_note": "$10.00/mo residential customer charge. Basic Service resets Feb 1, 2027; town municipal aggregations often offer lower supply rates than 17.185¢/kWh.", "default_kwh": 850, "default_baseline_kwh": 0, "default_peak_pct": 0, "default_ev_kwh": 0, "baseline_label": "Optional Baseline Reference (N/A in MA)", "has_seasons": true, "summer_months_label": "Summer (May–Oct)", "winter_months_label": "Winter (Nov–Apr)", "peak_window_label": "Seasonal Heat Pump Discount (Nov–Apr delivery −9.29¢/kWh)", "rate_accuracy_note": "Reflects National Grid MA R-1 delivery effective November 1, 2026 (24.405¢/kWh, up from 22.786¢ to fund expanded R-2 discounts), R-1HP winter delivery (15.117¢/kWh Nov–Apr), and fixed Basic Service supply (17.185¢/kWh through Jan 31, 2027). Income-eligible R-2 customers receive 32%–91% off total bills.", "plans": [{"id": "ng-r1", "name": "R-1 Standard (Fixed Supply)", "type": "seasonal_flat", "eligibility": "Standard residential service", "peak_hours": "Flat all hours (24.405¢ deliv. + 17.185¢ fixed supply)", "fixed_monthly_usd": 10.0, "summer": {"flat_cents": 41.59}, "winter": {"flat_cents": 41.59}}, {"id": "ng-r1hp", "name": "Heat Pump Rate (Nov–Apr Discount)", "type": "seasonal_flat", "eligibility": "Enrolled residential heat pump households", "peak_hours": "Nov–Apr winter delivery drops to 15.117¢ (−9.288¢/kWh!)", "fixed_monthly_usd": 10.0, "summer": {"flat_cents": 41.59}, "winter": {"flat_cents": 32.302}}], "key_insights": ["At 41.59¢/kWh all-in (43.26¢/kWh effective at 600 kWh including the $10 charge), National Grid MA R-1 is now ~5.6¢/kWh more expensive than Eversource Eastern MA (~35.96¢)—mostly due to 24.405¢ delivery charges.", "National Grid's winter Heat Pump Rate cuts delivery by 9.288¢/kWh (from 24.405¢ to 15.117¢/kWh) from November through April—saving ~$139/month for a 1,500 kWh winter heating bill.", "Delivery charges rose +1.619¢/kWh on November 1, 2026 largely to expand Residential Assistance (R-2 discount funding from 2.389¢ to 3.965¢/kWh).", "National Grid MA Basic Service supply resets on February 1, 2027—check your town's municipal aggregation plan before assuming default supply."], "faqs": [{"q": "Why is National Grid MA electricity over 41¢/kWh in late 2026?", "a": "Since November 1, 2026, delivery alone is 24.405¢/kWh (including 3.965¢ for R-2 low-income assistance funding), added on top of 17.185¢/kWh fixed Basic Service supply—totaling 41.59¢/kWh plus a $10/month customer charge."}, {"q": "How much cheaper is National Grid MA's Heat Pump Rate in winter?", "a": "From November 1 through April 30, eligible enrolled heat-pump homes pay 15.117¢/kWh for delivery (32.302¢/kWh all-in with Basic Service), saving 9.288¢/kWh vs. standard R-1."}], "sources": ["Massachusetts Electric Company Summary of Rates (M.D.P.U. No. 1-26-J, eff. Nov 1, 2026)", "National Grid MA Basic Service Residential Table (Aug 1, 2026–Jan 31, 2027)", "Mass.gov Residential Electric Seasonal Heat Pump Rates (updated Oct 2026)"]}</script>
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/utility_calc.js"></script>
+</body>
+</html>

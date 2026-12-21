@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Con Edison Rate Plan &amp; TOU Calculator (2026) — Compare Peak, Off-Peak &amp; Bills</title>
+  <meta name="description" content="Compare Con Edison (NYC &amp; Westchester) 2026 residential rate plans side by side (2026 indicative SC1 Rate I vs. Voluntary TOU (SC1 Rate II/III)). Calculate monthly bills, fixed charges, baseline credits, break-even peak %, and EV/heat-pump savings." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/utilities/con-edison/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/utilities/con-edison/" />
+  <meta property="og:title" content="Con Edison 2026 Rate Plan &amp; TOU Calculator — WattLedger" />
+  <meta property="og:description" content="Interactive local calculator comparing Con Edison 2026 plans, fixed charges, and load-shifting break-even math." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WattLedger Con Edison (NYC & Westchester) 2026 Rate Plan Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compare Con Edison (NYC & Westchester) 2026 residential rate plans, peak/off-peak windows, fixed charges, and EV/heat-pump savings locally in your browser."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should NYC apartment dwellers with work-from-home AC switch to ConEd TOU?", "acceptedAnswer": {"@type": "Answer", "text": "Often no—unless you shift laundry, dishwashing, and heavy loads overnight or weekends and keep weekday daytime AC peak usage below ~60%–65% in summer. Always plug your own ConEd supply + delivery ¢/kWh from your bill into this calculator."}}, {"@type": "Question", "name": "Can I combine Con Edison SC1 TOU with SmartCharge NY?", "acceptedAnswer": {"@type": "Answer", "text": "No. Con Edison prohibits stacking SmartCharge NY with SC1 Rate III TOU. EV drivers should compare total bill savings under flat SC1 + SmartCharge NY ($0.10/kWh rebate overnight) vs. TOU."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Utility Rate Calculators", "item": "https://suyoi-prog.github.io/utilities/"}, {"@type": "ListItem", "position": 3, "name": "Con Edison", "item": "https://suyoi-prog.github.io/utilities/con-edison/"}]}</script>
+  <style>.badge-win{display:inline-block;background:#0f766e;color:#fff;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:middle;}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/utilities/" aria-current="page">Utilities</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / <a href="/utilities/">Utilities</a> / Con Edison</div>
+    <section class="content-section" style="margin-top:8px;">
+      <h1>Con Edison (NYC &amp; Westchester) — 2026 Rate Plan &amp; TOU Calculator</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        <strong>Indicative 2026 Estimate</strong> · Verified Dec 21, 2026 · 2026 indicative SC1 Rate I vs. Voluntary TOU (SC1 Rate II/III) · ~3.6M electric accounts (NYC boroughs &amp; Westchester County)
+      </p>
+      <p style="background:rgba(15,118,110,0.06);border-left:3px solid #0f766e;padding:10px 14px;font-size:0.9rem;border-radius:4px;">
+        <strong>Data &amp; Non-Affiliation Note:</strong> IMPORTANT: Con Edison splits bills into NYPSC-regulated delivery plus a Market Supply Charge (MSC) that changes monthly by NYISO zone (NYC vs. Westchester). Values pre-filled below are indicative 2026 bundled estimates (~29.17¢/kWh NY EIA Sep 2026 benchmark vs. ~32¢/14¢ summer TOU). Replace with your latest PDF bill&#x27;s exact delivery + supply ¢/kWh before making a 12-month TOU commitment.
+      </p>
+
+      <h2>Interactive Monthly Bill &amp; Break-Even Calculator</h2>
+      <div id="utility-calc" class="card" style="padding:18px;margin-top:12px;">
+        <div class="form-grid">
+          <label>Billing Season
+            <select id="uc-season">
+              <option value="winter" selected>Non-Summer (Oct–May)</option>
+              <option value="summer">Summer (Jun–Sep)</option>
+            </select>
+          </label>
+          <label>Home Monthly Usage (excl. EV, kWh)
+            <input id="uc-kwh" type="number" step="25" min="0" max="15000" value="550" />
+          </label>
+          <label>Home Usage During Peak (%)
+            <input id="uc-peak-pct" type="number" step="1" min="0" max="100" value="35" />
+          </label>
+          <label>EV Charging Shifted Off-Peak (kWh/mo)
+            <input id="uc-ev-kwh" type="number" step="10" min="0" max="5000" value="0" />
+          </label>
+        </div>
+        <p id="uc-error" class="error-banner" hidden></p>
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Lowest-Cost Plan</div>
+            <div id="uc-out-winner" class="kpi-value" style="font-size:1.15rem;">—</div>
+            <div id="uc-out-winner-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Savings vs. Next Plan</div>
+            <div id="uc-out-savings" class="kpi-value mono">—</div>
+            <div id="uc-out-savings-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Break-Even Threshold</div>
+            <div id="uc-out-breakeven" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Load-Shift Leverage</div>
+            <div id="uc-out-shift" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan &amp; Peak Window</th>
+                <th>Monthly Bill</th>
+                <th>Eff. ¢/kWh</th>
+                <th>vs. Cheapest</th>
+                <th>Baseline Credit</th>
+              </tr>
+            </thead>
+            <tbody id="uc-plan-tbody"></tbody>
+          </table>
+        </div>
+        <p class="kpi-sub" style="margin-top:8px;">Fixed charge baseline: Illustrative monthly customer charge (~$20/mo class reference; exact SC1 basic service charge varies by metering/rider—override below from your ConEd bill).</p>
+        <p class="cta-row" style="margin-bottom:0;">
+          <a class="btn-primary" href="/">Stack Specific Appliances in Whole-Home Simulator &rarr;</a>
+          <a class="btn-secondary" href="/states/new-york/">Open New York EIA Calculator &rarr;</a>
+        </p>
+      </div>
+
+      <h2>2026 Tariff Schedule Snapshot</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rate Schedule</th>
+              <th>Peak / Discount Hours</th>
+              <th>Summer Rates</th>
+              <th>Winter Rates</th>
+              <th>Fixed / Mo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>SC1 Rate I (Standard Flat)</strong><br/><span class='kpi-sub'>Default NYC &amp; Westchester residential service</span></td><td>Flat all hours (EIA NY Sep 2026 avg 29.17¢ default; ConEd typical 24¢–31.2¢)</td><td class='mono'>29.170¢ flat</td><td class='mono'>29.170¢ flat</td><td class='mono'>$20.00</td></tr>
+            <tr><td><strong>SC1 Rate II/III (Voluntary TOU est.)</strong><br/><span class='kpi-sub'>Opt-in smart-meter residential (12-mo minimum stay)</span></td><td>Weekdays daytime/evening peak; all nights, weekends &amp; federal holidays off-peak</td><td class='mono'>32.00¢ pk / 14.00¢ off</td><td class='mono'>24.00¢ pk / 13.00¢ off</td><td class='mono'>$20.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Key Takeaways for Con Edison Customers</h2>
+      <ul>
+        <li>In NYC, ~63% of a typical Con Edison bill is underground network delivery (~19.8¢/kWh delivery vs. ~11.4¢/kWh variable supply)—meaning third-party ESCO supply offers only touch roughly one-third of your bill.</li>
+        <li>Con Edison&#x27;s SmartCharge NY program pays standard SC1 EV owners $0.10/kWh cash back for charging midnight–8 AM (plus summer avoided-peak bonuses), but CANNOT be stacked with voluntary TOU (SC1 Rate III).</li>
+        <li>Voluntary TOU generally requires a 12-month commitment before returning to standard SC1 flat rates—test summer WFH AC loads carefully before switching.</li>
+        <li>Weekends and federal holidays are fully off-peak year-round on Con Edison voluntary TOU, favoring commuters and overnight-load households.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>Should NYC apartment dwellers with work-from-home AC switch to ConEd TOU?</summary><p>Often no—unless you shift laundry, dishwashing, and heavy loads overnight or weekends and keep weekday daytime AC peak usage below ~60%–65% in summer. Always plug your own ConEd supply + delivery ¢/kWh from your bill into this calculator.</p></details>
+      <details class="faq-item"><summary>Can I combine Con Edison SC1 TOU with SmartCharge NY?</summary><p>No. Con Edison prohibits stacking SmartCharge NY with SC1 Rate III TOU. EV drivers should compare total bill savings under flat SC1 + SmartCharge NY ($0.10/kWh rebate overnight) vs. TOU.</p></details>
+
+      <h2>Sources &amp; Limitations</h2>
+      <p>Independent educational rate comparison compiled from published utility tariffs and regulatory advisories as of December 2026. Rates vary by baseline territory, CCA/municipal aggregator supply, taxes, and seasonal resets; confirm exact schedules on your utility bill before switching plans.</p>
+      <ul>
+        <li>Con Edison Electric Rates &amp; Tariffs (NYPSC Case 25-E-0072 / PSC No. 10 schedules, 2026)</li>
+        <li>U.S. EIA Electric Power Monthly Table 5.6.A (NY avg 29.17¢/kWh, Sep 2026)</li>
+        <li>Con Edison Voluntary TOU &amp; SmartCharge NY program terms (indicative bundled estimates)</li>
+        <li>Not affiliated with Con Edison (NYC &amp; Westchester). Taxes, local utility users fees, climate credits, and third-party generation charges may differ.</li>
+      </ul>
+
+      <h2>Compare Other Major U.S. Utilities</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/utilities/pge/"><h3>PG&amp;E</h3><p>California · Effective Jun 1, 2026 (Advice 7921-E bundled; Base Charge eff. Mar 1, 2026)</p></a>
+        <a class="guide-card" href="/utilities/sce/"><h3>SCE</h3><p>California · Effective Oct 1, 2026 (bundled energy + ~$24.15/mo Base Charge)</p></a>
+        <a class="guide-card" href="/utilities/sdge/"><h3>SDG&amp;E</h3><p>California · TOU-DR1 eff. Aug 1, 2026</p></a>
+        <a class="guide-card" href="/utilities/eversource-ma/"><h3>Eversource MA</h3><p>Massachusetts · Delivery eff. Jul 1, 2026</p></a>
+        <a class="guide-card" href="/utilities/national-grid-ma/"><h3>National Grid MA</h3><p>Massachusetts · Delivery eff. Nov 1, 2026 (M.D.P.U. No. 1-26-J)</p></a>
+        <a class="guide-card" href="/utilities/fpl/"><h3>FPL</h3><p>Florida · RS-1 eff. Oct–Dec 2026</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · <a href="/utilities/">All Utility Calculators</a> · <a href="/states/">50 States</a></div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script id="utility-data-json" type="application/json">{"slug": "con-edison", "name": "Con Edison (NYC & Westchester)", "short_name": "Con Edison", "state_code": "NY", "state_name": "New York", "state_slug": "new-york", "customers_note": "~3.6M electric accounts (NYC boroughs & Westchester County)", "effective_label": "2026 indicative SC1 Rate I vs. Voluntary TOU (SC1 Rate II/III)", "verification_tier": "indicative_estimate", "fixed_monthly_usd": 20.0, "fixed_note": "Illustrative monthly customer charge (~$20/mo class reference; exact SC1 basic service charge varies by metering/rider—override below from your ConEd bill).", "default_kwh": 550, "default_baseline_kwh": 0, "default_peak_pct": 35, "default_ev_kwh": 0, "baseline_label": "Optional Baseline Reference (N/A in NY)", "has_seasons": true, "summer_months_label": "Summer (Jun–Sep)", "winter_months_label": "Non-Summer (Oct–May)", "peak_window_label": "Voluntary TOU weekdays 10 AM–9/10 PM (confirm exact window on bill); nights/wknds off-peak", "rate_accuracy_note": "IMPORTANT: Con Edison splits bills into NYPSC-regulated delivery plus a Market Supply Charge (MSC) that changes monthly by NYISO zone (NYC vs. Westchester). Values pre-filled below are indicative 2026 bundled estimates (~29.17¢/kWh NY EIA Sep 2026 benchmark vs. ~32¢/14¢ summer TOU). Replace with your latest PDF bill's exact delivery + supply ¢/kWh before making a 12-month TOU commitment.", "plans": [{"id": "sc1-flat", "name": "SC1 Rate I (Standard Flat)", "type": "seasonal_flat", "eligibility": "Default NYC & Westchester residential service", "peak_hours": "Flat all hours (EIA NY Sep 2026 avg 29.17¢ default; ConEd typical 24¢–31.2¢)", "fixed_monthly_usd": 20.0, "summer": {"flat_cents": 29.17}, "winter": {"flat_cents": 29.17}}, {"id": "sc1-tou", "name": "SC1 Rate II/III (Voluntary TOU est.)", "type": "tou", "eligibility": "Opt-in smart-meter residential (12-mo minimum stay)", "peak_hours": "Weekdays daytime/evening peak; all nights, weekends & federal holidays off-peak", "fixed_monthly_usd": 20.0, "baseline_credit_cents": 0.0, "baseline_cap_mult": 1.0, "summer": {"peak_cents": 32.0, "offpeak_cents": 14.0}, "winter": {"peak_cents": 24.0, "offpeak_cents": 13.0}}], "key_insights": ["In NYC, ~63% of a typical Con Edison bill is underground network delivery (~19.8¢/kWh delivery vs. ~11.4¢/kWh variable supply)—meaning third-party ESCO supply offers only touch roughly one-third of your bill.", "Con Edison's SmartCharge NY program pays standard SC1 EV owners $0.10/kWh cash back for charging midnight–8 AM (plus summer avoided-peak bonuses), but CANNOT be stacked with voluntary TOU (SC1 Rate III).", "Voluntary TOU generally requires a 12-month commitment before returning to standard SC1 flat rates—test summer WFH AC loads carefully before switching.", "Weekends and federal holidays are fully off-peak year-round on Con Edison voluntary TOU, favoring commuters and overnight-load households."], "faqs": [{"q": "Should NYC apartment dwellers with work-from-home AC switch to ConEd TOU?", "a": "Often no—unless you shift laundry, dishwashing, and heavy loads overnight or weekends and keep weekday daytime AC peak usage below ~60%–65% in summer. Always plug your own ConEd supply + delivery ¢/kWh from your bill into this calculator."}, {"q": "Can I combine Con Edison SC1 TOU with SmartCharge NY?", "a": "No. Con Edison prohibits stacking SmartCharge NY with SC1 Rate III TOU. EV drivers should compare total bill savings under flat SC1 + SmartCharge NY ($0.10/kWh rebate overnight) vs. TOU."}], "sources": ["Con Edison Electric Rates & Tariffs (NYPSC Case 25-E-0072 / PSC No. 10 schedules, 2026)", "U.S. EIA Electric Power Monthly Table 5.6.A (NY avg 29.17¢/kWh, Sep 2026)", "Con Edison Voluntary TOU & SmartCharge NY program terms (indicative bundled estimates)"]}</script>
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/utility_calc.js"></script>
+</body>
+</html>

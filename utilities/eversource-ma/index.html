@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eversource MA Rate Plan &amp; TOU Calculator (2026) — Compare Peak, Off-Peak &amp; Bills</title>
+  <meta name="description" content="Compare Eversource Massachusetts 2026 residential rate plans side by side (Delivery eff. Jul 1, 2026 | Fixed Basic Service Aug 1, 2026–Jan 31, 2027). Calculate monthly bills, fixed charges, baseline credits, break-even peak %, and EV/heat-pump savings." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/utilities/eversource-ma/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/utilities/eversource-ma/" />
+  <meta property="og:title" content="Eversource MA 2026 Rate Plan &amp; TOU Calculator — WattLedger" />
+  <meta property="og:description" content="Interactive local calculator comparing Eversource MA 2026 plans, fixed charges, and load-shifting break-even math." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WattLedger Eversource Massachusetts 2026 Rate Plan Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compare Eversource Massachusetts 2026 residential rate plans, peak/off-peak windows, fixed charges, and EV/heat-pump savings locally in your browser."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Eversource Massachusetts R-1HP save in winter 2026–2027?", "acceptedAnswer": {"@type": "Answer", "text": "From November 1 through April 30, R-1HP lowers delivery from 18.635¢ to 10.807¢/kWh—saving 7.828¢ per kWh on your entire home meter (28.13¢/kWh all-in with 17.323¢ fixed East Basic Service vs. 35.96¢ standard R-1)."}}, {"@type": "Question", "name": "When does Eversource MA Basic Service supply reset?", "acceptedAnswer": {"@type": "Answer", "text": "Every 6 months on February 1 and August 1. The current fixed rate (17.323¢ East / 15.934¢ West) holds through January 31, 2027."}}, {"@type": "Question", "name": "Can I switch to R-1HP if I only have mini-splits?", "acceptedAnswer": {"@type": "Answer", "text": "Yes—check Eversource's Massachusetts Heat Pump Rate enrollment page with proof of qualifying heat pump installation (make/model or receipt/Mass Save documentation)."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Utility Rate Calculators", "item": "https://suyoi-prog.github.io/utilities/"}, {"@type": "ListItem", "position": 3, "name": "Eversource MA", "item": "https://suyoi-prog.github.io/utilities/eversource-ma/"}]}</script>
+  <style>.badge-win{display:inline-block;background:#0f766e;color:#fff;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:middle;}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/utilities/" aria-current="page">Utilities</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / <a href="/utilities/">Utilities</a> / Eversource MA</div>
+    <section class="content-section" style="margin-top:8px;">
+      <h1>Eversource Massachusetts — 2026 Rate Plan &amp; TOU Calculator</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        <strong>2026 Tariff Snapshot</strong> · Verified Dec 21, 2026 · Delivery eff. Jul 1, 2026 | Fixed Basic Service Aug 1, 2026–Jan 31, 2027 · ~1.4M electric accounts (Greater Boston, Eastern MA, Cape Cod, Western MA)
+      </p>
+      <p style="background:rgba(15,118,110,0.06);border-left:3px solid #0f766e;padding:10px 14px;font-size:0.9rem;border-radius:4px;">
+        <strong>Data &amp; Non-Affiliation Note:</strong> Combines published Greater Boston / Eastern MA delivery rates (R-1: 18.367¢–18.635¢ depending on legacy territory; using 18.635¢ tariff sheet baseline vs. 10.807¢ R-1HP Nov–Apr winter delivery) with fixed Basic Service supply (17.323¢ East / 15.934¢ West, Aug 2026–Jan 2027). Warning: East monthly variable supply spikes to 25.510¢/kWh in January 2027.
+      </p>
+
+      <h2>Interactive Monthly Bill &amp; Break-Even Calculator</h2>
+      <div id="utility-calc" class="card" style="padding:18px;margin-top:12px;">
+        <div class="form-grid">
+          <label>Billing Season
+            <select id="uc-season">
+              <option value="winter" selected>Winter (Nov–Apr)</option>
+              <option value="summer">Summer (May–Oct)</option>
+            </select>
+          </label>
+          <label>Home Monthly Usage (excl. EV, kWh)
+            <input id="uc-kwh" type="number" step="25" min="0" max="15000" value="850" />
+          </label>
+        </div>
+        <p id="uc-error" class="error-banner" hidden></p>
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Lowest-Cost Plan</div>
+            <div id="uc-out-winner" class="kpi-value" style="font-size:1.15rem;">—</div>
+            <div id="uc-out-winner-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Savings vs. Next Plan</div>
+            <div id="uc-out-savings" class="kpi-value mono">—</div>
+            <div id="uc-out-savings-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Break-Even Threshold</div>
+            <div id="uc-out-breakeven" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Load-Shift Leverage</div>
+            <div id="uc-out-shift" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan &amp; Peak Window</th>
+                <th>Monthly Bill</th>
+                <th>Eff. ¢/kWh</th>
+                <th>vs. Cheapest</th>
+                <th>Baseline Credit</th>
+              </tr>
+            </thead>
+            <tbody id="uc-plan-tbody"></tbody>
+          </table>
+        </div>
+        <p class="kpi-sub" style="margin-top:8px;">Fixed charge baseline: $10.00/mo residential customer charge across Greater Boston &amp; Western MA zones. Only ~26.6% of MA customers stay on fixed Basic Service; check your municipal aggregation supply rate if enrolled.</p>
+        <p class="cta-row" style="margin-bottom:0;">
+          <a class="btn-primary" href="/">Stack Specific Appliances in Whole-Home Simulator &rarr;</a>
+          <a class="btn-secondary" href="/states/massachusetts/">Open Massachusetts EIA Calculator &rarr;</a>
+        </p>
+      </div>
+
+      <h2>2026 Tariff Schedule Snapshot</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rate Schedule</th>
+              <th>Peak / Discount Hours</th>
+              <th>Summer Rates</th>
+              <th>Winter Rates</th>
+              <th>Fixed / Mo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>R-1 Standard (Eastern MA Fixed)</strong><br/><span class='kpi-sub'>Standard residential service (Greater Boston / EMA)</span></td><td>Flat all hours (18.635¢ deliv. + 17.323¢ fixed supply)</td><td class='mono'>35.958¢ flat</td><td class='mono'>35.958¢ flat</td><td class='mono'>$10.00</td></tr>
+            <tr><td><strong>R-1HP Heat Pump (Eastern MA)</strong><br/><span class='kpi-sub'>Eligible installed heat pump (enrolled with Eversource)</span></td><td>Nov–Apr winter delivery drops to 10.807¢ (−7.83¢/kWh!)</td><td class='mono'>35.862¢ flat</td><td class='mono'>28.130¢ flat</td><td class='mono'>$10.00</td></tr>
+            <tr><td><strong>R-1 Standard (Western MA Fixed)</strong><br/><span class='kpi-sub'>Western Massachusetts residential</span></td><td>Flat all hours (18.635¢ deliv. + 15.934¢ fixed supply)</td><td class='mono'>34.569¢ flat</td><td class='mono'>34.569¢ flat</td><td class='mono'>$10.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Key Takeaways for Eversource MA Customers</h2>
+      <ul>
+        <li>Enrolling an eligible cold-climate heat pump on Rate R-1HP cuts winter delivery (Nov 1–Apr 30) from 18.635¢ to 10.807¢/kWh—a 7.83¢/kWh savings that saves ~$117/month for a home using 1,500 kWh in January.</li>
+        <li>With Massachusetts EIA gas prices near $1.95–$2.56/therm in winter, R-1HP lowers the heat pump vs. gas furnace break-even COP substantially compared with standard R-1 (~36.0¢/kWh).</li>
+        <li>Avoid the monthly variable Basic Service trap for electric-heated homes: Eastern MA variable supply jumps from 13.00¢ (Oct 2026) to 21.05¢ (Dec 2026) and 25.51¢/kWh (Jan 2027).</li>
+        <li>Cape Cod &amp; Martha&#x27;s Vineyard carry higher energy-efficiency surcharges (~19.813¢ delivery), pushing standard all-in rates above 37¢/kWh.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>How much does Eversource Massachusetts R-1HP save in winter 2026–2027?</summary><p>From November 1 through April 30, R-1HP lowers delivery from 18.635¢ to 10.807¢/kWh—saving 7.828¢ per kWh on your entire home meter (28.13¢/kWh all-in with 17.323¢ fixed East Basic Service vs. 35.96¢ standard R-1).</p></details>
+      <details class="faq-item"><summary>When does Eversource MA Basic Service supply reset?</summary><p>Every 6 months on February 1 and August 1. The current fixed rate (17.323¢ East / 15.934¢ West) holds through January 31, 2027.</p></details>
+      <details class="faq-item"><summary>Can I switch to R-1HP if I only have mini-splits?</summary><p>Yes—check Eversource&#x27;s Massachusetts Heat Pump Rate enrollment page with proof of qualifying heat pump installation (make/model or receipt/Mass Save documentation).</p></details>
+
+      <h2>Sources &amp; Limitations</h2>
+      <p>Independent educational rate comparison compiled from published utility tariffs and regulatory advisories as of December 2026. Rates vary by baseline territory, CCA/municipal aggregator supply, taxes, and seasonal resets; confirm exact schedules on your utility bill before switching plans.</p>
+      <ul>
+        <li>Eversource MA Residential Delivery &amp; R-1HP Heat Pump Tariffs (eff. Jul 1, 2026; Nov–Apr seasonal window)</li>
+        <li>Eversource MA Basic Service Supply Rates (Aug 1, 2026–Jan 31, 2027)</li>
+        <li>Mass.gov Residential Electric Seasonal Heat Pump Rates (updated Oct 2026)</li>
+        <li>Not affiliated with Eversource Massachusetts. Taxes, local utility users fees, climate credits, and third-party generation charges may differ.</li>
+      </ul>
+
+      <h2>Compare Other Major U.S. Utilities</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/utilities/pge/"><h3>PG&amp;E</h3><p>California · Effective Jun 1, 2026 (Advice 7921-E bundled; Base Charge eff. Mar 1, 2026)</p></a>
+        <a class="guide-card" href="/utilities/sce/"><h3>SCE</h3><p>California · Effective Oct 1, 2026 (bundled energy + ~$24.15/mo Base Charge)</p></a>
+        <a class="guide-card" href="/utilities/sdge/"><h3>SDG&amp;E</h3><p>California · TOU-DR1 eff. Aug 1, 2026</p></a>
+        <a class="guide-card" href="/utilities/national-grid-ma/"><h3>National Grid MA</h3><p>Massachusetts · Delivery eff. Nov 1, 2026 (M.D.P.U. No. 1-26-J)</p></a>
+        <a class="guide-card" href="/utilities/con-edison/"><h3>Con Edison</h3><p>New York · 2026 indicative SC1 Rate I vs. Voluntary TOU (SC1 Rate II/III)</p></a>
+        <a class="guide-card" href="/utilities/fpl/"><h3>FPL</h3><p>Florida · RS-1 eff. Oct–Dec 2026</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · <a href="/utilities/">All Utility Calculators</a> · <a href="/states/">50 States</a></div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script id="utility-data-json" type="application/json">{"slug": "eversource-ma", "name": "Eversource Massachusetts", "short_name": "Eversource MA", "state_code": "MA", "state_name": "Massachusetts", "state_slug": "massachusetts", "customers_note": "~1.4M electric accounts (Greater Boston, Eastern MA, Cape Cod, Western MA)", "effective_label": "Delivery eff. Jul 1, 2026 | Fixed Basic Service Aug 1, 2026–Jan 31, 2027", "verification_tier": "bundled_tariff_verified", "fixed_monthly_usd": 10.0, "fixed_note": "$10.00/mo residential customer charge across Greater Boston & Western MA zones. Only ~26.6% of MA customers stay on fixed Basic Service; check your municipal aggregation supply rate if enrolled.", "default_kwh": 850, "default_baseline_kwh": 0, "default_peak_pct": 0, "default_ev_kwh": 0, "baseline_label": "Optional Baseline Reference (N/A in MA)", "has_seasons": true, "summer_months_label": "Summer (May–Oct)", "winter_months_label": "Winter (Nov–Apr)", "peak_window_label": "Seasonal Heat Pump Discount (no hourly TOU on R-1 / R-1HP)", "rate_accuracy_note": "Combines published Greater Boston / Eastern MA delivery rates (R-1: 18.367¢–18.635¢ depending on legacy territory; using 18.635¢ tariff sheet baseline vs. 10.807¢ R-1HP Nov–Apr winter delivery) with fixed Basic Service supply (17.323¢ East / 15.934¢ West, Aug 2026–Jan 2027). Warning: East monthly variable supply spikes to 25.510¢/kWh in January 2027.", "plans": [{"id": "r1-east", "name": "R-1 Standard (Eastern MA Fixed)", "type": "seasonal_flat", "eligibility": "Standard residential service (Greater Boston / EMA)", "peak_hours": "Flat all hours (18.635¢ deliv. + 17.323¢ fixed supply)", "fixed_monthly_usd": 10.0, "summer": {"flat_cents": 35.958}, "winter": {"flat_cents": 35.958}}, {"id": "r1hp-east", "name": "R-1HP Heat Pump (Eastern MA)", "type": "seasonal_flat", "eligibility": "Eligible installed heat pump (enrolled with Eversource)", "peak_hours": "Nov–Apr winter delivery drops to 10.807¢ (−7.83¢/kWh!)", "fixed_monthly_usd": 10.0, "summer": {"flat_cents": 35.862}, "winter": {"flat_cents": 28.13}}, {"id": "r1-west", "name": "R-1 Standard (Western MA Fixed)", "type": "seasonal_flat", "eligibility": "Western Massachusetts residential", "peak_hours": "Flat all hours (18.635¢ deliv. + 15.934¢ fixed supply)", "fixed_monthly_usd": 10.0, "summer": {"flat_cents": 34.569}, "winter": {"flat_cents": 34.569}}], "key_insights": ["Enrolling an eligible cold-climate heat pump on Rate R-1HP cuts winter delivery (Nov 1–Apr 30) from 18.635¢ to 10.807¢/kWh—a 7.83¢/kWh savings that saves ~$117/month for a home using 1,500 kWh in January.", "With Massachusetts EIA gas prices near $1.95–$2.56/therm in winter, R-1HP lowers the heat pump vs. gas furnace break-even COP substantially compared with standard R-1 (~36.0¢/kWh).", "Avoid the monthly variable Basic Service trap for electric-heated homes: Eastern MA variable supply jumps from 13.00¢ (Oct 2026) to 21.05¢ (Dec 2026) and 25.51¢/kWh (Jan 2027).", "Cape Cod & Martha's Vineyard carry higher energy-efficiency surcharges (~19.813¢ delivery), pushing standard all-in rates above 37¢/kWh."], "faqs": [{"q": "How much does Eversource Massachusetts R-1HP save in winter 2026–2027?", "a": "From November 1 through April 30, R-1HP lowers delivery from 18.635¢ to 10.807¢/kWh—saving 7.828¢ per kWh on your entire home meter (28.13¢/kWh all-in with 17.323¢ fixed East Basic Service vs. 35.96¢ standard R-1)."}, {"q": "When does Eversource MA Basic Service supply reset?", "a": "Every 6 months on February 1 and August 1. The current fixed rate (17.323¢ East / 15.934¢ West) holds through January 31, 2027."}, {"q": "Can I switch to R-1HP if I only have mini-splits?", "a": "Yes—check Eversource's Massachusetts Heat Pump Rate enrollment page with proof of qualifying heat pump installation (make/model or receipt/Mass Save documentation)."}], "sources": ["Eversource MA Residential Delivery & R-1HP Heat Pump Tariffs (eff. Jul 1, 2026; Nov–Apr seasonal window)", "Eversource MA Basic Service Supply Rates (Aug 1, 2026–Jan 31, 2027)", "Mass.gov Residential Electric Seasonal Heat Pump Rates (updated Oct 2026)"]}</script>
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/utility_calc.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDG&amp;E Rate Plan &amp; TOU Calculator (2026) — Compare Peak, Off-Peak &amp; Bills</title>
+  <meta name="description" content="Compare SDG&amp;E (San Diego Gas &amp; Electric) 2026 residential rate plans side by side (TOU-DR1 eff. Aug 1, 2026 | EV-TOU-5 approx. 2026 bundled table). Calculate monthly bills, fixed charges, baseline credits, break-even peak %, and EV/heat-pump savings." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/utilities/sdge/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/utilities/sdge/" />
+  <meta property="og:title" content="SDG&amp;E 2026 Rate Plan &amp; TOU Calculator — WattLedger" />
+  <meta property="og:description" content="Interactive local calculator comparing SDG&amp;E 2026 plans, fixed charges, and load-shifting break-even math." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WattLedger SDG&E (San Diego Gas & Electric) 2026 Rate Plan Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compare SDG&E (San Diego Gas & Electric) 2026 residential rate plans, peak/off-peak windows, fixed charges, and EV/heat-pump savings locally in your browser."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are SDG&E's exact TOU-DR1 rates as of August 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Summer (Jun 1–Oct 31): 69.135¢ peak, 46.421¢ off-peak, 37.433¢ super off-peak. Winter (Nov 1–May 31): 61.471¢ peak, 53.060¢ off-peak, 43.719¢ super off-peak. A 10.702¢/kWh credit applies up to 130% of baseline, plus $0.79343/day Base Services Charge."}}, {"@type": "Question", "name": "Are weekends off-peak on SDG&E?", "acceptedAnswer": {"@type": "Answer", "text": "No. Unlike PG&E E-TOU-D or SCE mid-peak weekends, SDG&E's 4–9 PM on-peak window applies 365 days a year—Saturdays, Sundays, and holidays included—though weekends extend super off-peak from midnight through 2 PM."}}, {"@type": "Question", "name": "Why did my EV-TOU-5 calculator total jump if I left EV charging unshifted?", "acceptedAnswer": {"@type": "Answer", "text": "EV-TOU-5 replaces the 10.702¢ baseline credit and raises summer on-peak near 80¢/kWh. Always schedule EV charging for midnight–6 AM (~12¢–13¢/kWh) to capture the 67¢/kWh spread."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Utility Rate Calculators", "item": "https://suyoi-prog.github.io/utilities/"}, {"@type": "ListItem", "position": 3, "name": "SDG&E", "item": "https://suyoi-prog.github.io/utilities/sdge/"}]}</script>
+  <style>.badge-win{display:inline-block;background:#0f766e;color:#fff;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:middle;}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/utilities/" aria-current="page">Utilities</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / <a href="/utilities/">Utilities</a> / SDG&amp;E</div>
+    <section class="content-section" style="margin-top:8px;">
+      <h1>SDG&amp;E (San Diego Gas &amp; Electric) — 2026 Rate Plan &amp; TOU Calculator</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        <strong>2026 Tariff Snapshot</strong> · Verified Dec 21, 2026 · TOU-DR1 eff. Aug 1, 2026 | EV-TOU-5 approx. 2026 bundled table · ~1.5M electric accounts (San Diego &amp; South Orange County)
+      </p>
+      <p style="background:rgba(15,118,110,0.06);border-left:3px solid #0f766e;padding:10px 14px;font-size:0.9rem;border-radius:4px;">
+        <strong>Data &amp; Non-Affiliation Note:</strong> TOU-DR1 rates reflect exact August 1, 2026 Schedule TOU-DR1 Total Rates Table values (including 10.702¢ baseline credit up to 130% of baseline). EV-TOU-5 uses January 2026 published Total Rates Table figures (Aug 2026 rounded values sit near ~80¢ summer peak / ~13¢ super off-peak). Because ~79% of SDG&amp;E customers use a CCA (e.g., SDCP, Clean Energy Alliance), confirm your generation rate on your bill.
+      </p>
+
+      <h2>Interactive Monthly Bill &amp; Break-Even Calculator</h2>
+      <div id="utility-calc" class="card" style="padding:18px;margin-top:12px;">
+        <div class="form-grid">
+          <label>Billing Season
+            <select id="uc-season">
+              <option value="winter" selected>Winter (Nov 1–May 31)</option>
+              <option value="summer">Summer (Jun 1–Oct 31)</option>
+            </select>
+          </label>
+          <label>Home Monthly Usage (excl. EV, kWh)
+            <input id="uc-kwh" type="number" step="25" min="0" max="15000" value="650" />
+          </label>
+          <label>Baseline Allowance (kWh/mo; credit up to 130%)
+            <input id="uc-baseline" type="number" step="10" min="0" max="5000" value="320" />
+          </label>
+          <label>Home Usage During Peak (%)
+            <input id="uc-peak-pct" type="number" step="1" min="0" max="100" value="26" />
+          </label>
+          <label>Home Usage in Super Off-Peak (%)
+            <input id="uc-sop-pct" type="number" step="1" min="0" max="100" value="35" />
+          </label>
+          <label>EV Charging Shifted Off-Peak (kWh/mo)
+            <input id="uc-ev-kwh" type="number" step="10" min="0" max="5000" value="260" />
+          </label>
+        </div>
+        <p id="uc-error" class="error-banner" hidden></p>
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Lowest-Cost Plan</div>
+            <div id="uc-out-winner" class="kpi-value" style="font-size:1.15rem;">—</div>
+            <div id="uc-out-winner-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Savings vs. Next Plan</div>
+            <div id="uc-out-savings" class="kpi-value mono">—</div>
+            <div id="uc-out-savings-sub" class="kpi-sub"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Break-Even Threshold</div>
+            <div id="uc-out-breakeven" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Load-Shift Leverage</div>
+            <div id="uc-out-shift" class="kpi-sub" style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-top:4px;">—</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan &amp; Peak Window</th>
+                <th>Monthly Bill</th>
+                <th>Eff. ¢/kWh</th>
+                <th>vs. Cheapest</th>
+                <th>Baseline Credit</th>
+              </tr>
+            </thead>
+            <tbody id="uc-plan-tbody"></tbody>
+          </table>
+        </div>
+        <p class="kpi-sub" style="margin-top:8px;">Fixed charge baseline: $0.79343/day Base Services Charge ($23.80 per 30-day cycle / ~$24.15 per 30.4 days). Cannot be offset by solar exports.</p>
+        <p class="cta-row" style="margin-bottom:0;">
+          <a class="btn-primary" href="/">Stack Specific Appliances in Whole-Home Simulator &rarr;</a>
+          <a class="btn-secondary" href="/states/california/">Open California EIA Calculator &rarr;</a>
+        </p>
+      </div>
+
+      <h2>2026 Tariff Schedule Snapshot</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rate Schedule</th>
+              <th>Peak / Discount Hours</th>
+              <th>Summer Rates</th>
+              <th>Winter Rates</th>
+              <th>Fixed / Mo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TOU-DR1 (Default)</strong><br/><span class='kpi-sub'>Default residential TOU plan</span></td><td>4–9 PM every day incl. weekends/holidays; blended non-peak (off-peak &amp; super off-peak shown below)</td><td class='mono'>69.14¢ pk / 46.42¢ off / 37.43¢ super (−10.70¢ base)</td><td class='mono'>61.47¢ pk / 53.06¢ off / 43.72¢ super (−10.70¢ base)</td><td class='mono'>$23.80</td></tr>
+            <tr><td><strong>EV-TOU-5 (Whole-Home EV)</strong><br/><span class='kpi-sub'>DMV-registered EV / required for Solar Billing Plan</span></td><td>4–9 PM every day; overnight super off-peak 12–6 AM (~12¢–13¢/kWh)</td><td class='mono'>79.99¢ pk / 50.24¢ off / 12.42¢ super</td><td class='mono'>52.93¢ pk / 47.27¢ off / 11.69¢ super</td><td class='mono'>$23.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Key Takeaways for SDG&amp;E Customers</h2>
+      <ul>
+        <li>SDG&amp;E carries the steepest major-IOU residential peak rates in the continental U.S.—69.135¢/kWh on TOU-DR1 and ~80¢/kWh on EV-TOU-5 in summer 4–9 PM, every single day including weekends and holidays.</li>
+        <li>EV-TOU-5 creates an extraordinary ~67¢/kWh summer spread between overnight super off-peak (~12.4¢–13¢/kWh) and evening peak (~80¢/kWh)—rewarding overnight EV charging while punishing unshifted 4–9 PM HVAC.</li>
+        <li>Uniquely among California&#x27;s big three IOUs, SDG&amp;E&#x27;s winter off-peak rate on TOU-DR1 (53.060¢/kWh) is actually HIGHER than its summer off-peak rate (46.421¢/kWh).</li>
+        <li>TOU-DR1 applies its 10.702¢/kWh baseline credit up to 130% of your regional baseline allowance (e.g., 320 kWh baseline → credit up to 416 kWh).</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>What are SDG&amp;E&#x27;s exact TOU-DR1 rates as of August 2026?</summary><p>Summer (Jun 1–Oct 31): 69.135¢ peak, 46.421¢ off-peak, 37.433¢ super off-peak. Winter (Nov 1–May 31): 61.471¢ peak, 53.060¢ off-peak, 43.719¢ super off-peak. A 10.702¢/kWh credit applies up to 130% of baseline, plus $0.79343/day Base Services Charge.</p></details>
+      <details class="faq-item"><summary>Are weekends off-peak on SDG&amp;E?</summary><p>No. Unlike PG&amp;E E-TOU-D or SCE mid-peak weekends, SDG&amp;E&#x27;s 4–9 PM on-peak window applies 365 days a year—Saturdays, Sundays, and holidays included—though weekends extend super off-peak from midnight through 2 PM.</p></details>
+      <details class="faq-item"><summary>Why did my EV-TOU-5 calculator total jump if I left EV charging unshifted?</summary><p>EV-TOU-5 replaces the 10.702¢ baseline credit and raises summer on-peak near 80¢/kWh. Always schedule EV charging for midnight–6 AM (~12¢–13¢/kWh) to capture the 67¢/kWh spread.</p></details>
+
+      <h2>Sources &amp; Limitations</h2>
+      <p>Independent educational rate comparison compiled from published utility tariffs and regulatory advisories as of December 2026. Rates vary by baseline territory, CCA/municipal aggregator supply, taxes, and seasonal resets; confirm exact schedules on your utility bill before switching plans.</p>
+      <ul>
+        <li>SDG&amp;E Schedule TOU-DR1 Total Rates Table (eff. Aug 1, 2026)</li>
+        <li>SDG&amp;E Schedule EV-TOU-5 Total Rates Table (2026 published schedules; eff. Aug 1, 2026 table ~13¢/~50¢/~80¢)</li>
+        <li>CPUC Public Advocates Office / D.24-05-028 Base Services Charge ($0.79343/day)</li>
+        <li>Not affiliated with SDG&amp;E (San Diego Gas &amp; Electric). Taxes, local utility users fees, climate credits, and third-party generation charges may differ.</li>
+      </ul>
+
+      <h2>Compare Other Major U.S. Utilities</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/utilities/pge/"><h3>PG&amp;E</h3><p>California · Effective Jun 1, 2026 (Advice 7921-E bundled; Base Charge eff. Mar 1, 2026)</p></a>
+        <a class="guide-card" href="/utilities/sce/"><h3>SCE</h3><p>California · Effective Oct 1, 2026 (bundled energy + ~$24.15/mo Base Charge)</p></a>
+        <a class="guide-card" href="/utilities/eversource-ma/"><h3>Eversource MA</h3><p>Massachusetts · Delivery eff. Jul 1, 2026</p></a>
+        <a class="guide-card" href="/utilities/national-grid-ma/"><h3>National Grid MA</h3><p>Massachusetts · Delivery eff. Nov 1, 2026 (M.D.P.U. No. 1-26-J)</p></a>
+        <a class="guide-card" href="/utilities/con-edison/"><h3>Con Edison</h3><p>New York · 2026 indicative SC1 Rate I vs. Voluntary TOU (SC1 Rate II/III)</p></a>
+        <a class="guide-card" href="/utilities/fpl/"><h3>FPL</h3><p>Florida · RS-1 eff. Oct–Dec 2026</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · <a href="/utilities/">All Utility Calculators</a> · <a href="/states/">50 States</a></div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script id="utility-data-json" type="application/json">{"slug": "sdge", "name": "SDG&E (San Diego Gas & Electric)", "short_name": "SDG&E", "state_code": "CA", "state_name": "California", "state_slug": "california", "customers_note": "~1.5M electric accounts (San Diego & South Orange County)", "effective_label": "TOU-DR1 eff. Aug 1, 2026 | EV-TOU-5 approx. 2026 bundled table", "verification_tier": "bundled_tariff_verified", "fixed_monthly_usd": 23.8, "fixed_note": "$0.79343/day Base Services Charge ($23.80 per 30-day cycle / ~$24.15 per 30.4 days). Cannot be offset by solar exports.", "default_kwh": 650, "default_baseline_kwh": 320, "default_peak_pct": 26, "default_ev_kwh": 260, "baseline_label": "Baseline Allowance (kWh/mo; credit up to 130%)", "has_seasons": true, "summer_months_label": "Summer (Jun 1–Oct 31)", "winter_months_label": "Winter (Nov 1–May 31)", "peak_window_label": "4–9 PM EVERY DAY (no weekend exemption); Super Off-Peak 12–6 AM + 10 AM–2 PM wkdays", "rate_accuracy_note": "TOU-DR1 rates reflect exact August 1, 2026 Schedule TOU-DR1 Total Rates Table values (including 10.702¢ baseline credit up to 130% of baseline). EV-TOU-5 uses January 2026 published Total Rates Table figures (Aug 2026 rounded values sit near ~80¢ summer peak / ~13¢ super off-peak). Because ~79% of SDG&E customers use a CCA (e.g., SDCP, Clean Energy Alliance), confirm your generation rate on your bill.", "plans": [{"id": "tou-dr1", "name": "TOU-DR1 (Default)", "type": "tou", "eligibility": "Default residential TOU plan", "peak_hours": "4–9 PM every day incl. weekends/holidays; blended non-peak (off-peak & super off-peak shown below)", "fixed_monthly_usd": 23.8, "baseline_credit_cents": 10.702, "baseline_cap_mult": 1.3, "summer": {"peak_cents": 69.135, "offpeak_cents": 46.421, "super_offpeak_cents": 37.433}, "winter": {"peak_cents": 61.471, "offpeak_cents": 53.06, "super_offpeak_cents": 43.719}}, {"id": "ev-tou-5", "name": "EV-TOU-5 (Whole-Home EV)", "type": "tou", "eligibility": "DMV-registered EV / required for Solar Billing Plan", "peak_hours": "4–9 PM every day; overnight super off-peak 12–6 AM (~12¢–13¢/kWh)", "fixed_monthly_usd": 23.8, "baseline_credit_cents": 0.0, "baseline_cap_mult": 1.0, "summer": {"peak_cents": 79.988, "offpeak_cents": 50.245, "super_offpeak_cents": 12.424}, "winter": {"peak_cents": 52.926, "offpeak_cents": 47.267, "super_offpeak_cents": 11.686}}], "key_insights": ["SDG&E carries the steepest major-IOU residential peak rates in the continental U.S.—69.135¢/kWh on TOU-DR1 and ~80¢/kWh on EV-TOU-5 in summer 4–9 PM, every single day including weekends and holidays.", "EV-TOU-5 creates an extraordinary ~67¢/kWh summer spread between overnight super off-peak (~12.4¢–13¢/kWh) and evening peak (~80¢/kWh)—rewarding overnight EV charging while punishing unshifted 4–9 PM HVAC.", "Uniquely among California's big three IOUs, SDG&E's winter off-peak rate on TOU-DR1 (53.060¢/kWh) is actually HIGHER than its summer off-peak rate (46.421¢/kWh).", "TOU-DR1 applies its 10.702¢/kWh baseline credit up to 130% of your regional baseline allowance (e.g., 320 kWh baseline → credit up to 416 kWh)."], "faqs": [{"q": "What are SDG&E's exact TOU-DR1 rates as of August 2026?", "a": "Summer (Jun 1–Oct 31): 69.135¢ peak, 46.421¢ off-peak, 37.433¢ super off-peak. Winter (Nov 1–May 31): 61.471¢ peak, 53.060¢ off-peak, 43.719¢ super off-peak. A 10.702¢/kWh credit applies up to 130% of baseline, plus $0.79343/day Base Services Charge."}, {"q": "Are weekends off-peak on SDG&E?", "a": "No. Unlike PG&E E-TOU-D or SCE mid-peak weekends, SDG&E's 4–9 PM on-peak window applies 365 days a year—Saturdays, Sundays, and holidays included—though weekends extend super off-peak from midnight through 2 PM."}, {"q": "Why did my EV-TOU-5 calculator total jump if I left EV charging unshifted?", "a": "EV-TOU-5 replaces the 10.702¢ baseline credit and raises summer on-peak near 80¢/kWh. Always schedule EV charging for midnight–6 AM (~12¢–13¢/kWh) to capture the 67¢/kWh spread."}], "sources": ["SDG&E Schedule TOU-DR1 Total Rates Table (eff. Aug 1, 2026)", "SDG&E Schedule EV-TOU-5 Total Rates Table (2026 published schedules; eff. Aug 1, 2026 table ~13¢/~50¢/~80¢)", "CPUC Public Advocates Office / D.24-05-028 Base Services Charge ($0.79343/day)"]}</script>
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/utility_calc.js"></script>
+</body>
+</html>

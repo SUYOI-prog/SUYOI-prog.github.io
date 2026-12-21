@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Major U.S. Utility Rate-Plan &amp; TOU Calculators (PG&amp;E, SCE, SDG&amp;E, Eversource, National Grid, ConEd, FPL)</title>
+  <meta name="description" content="Compare 2026 Time-of-Use, tiered, EV, and seasonal heat-pump rate plans across 7 major U.S. electric utilities serving 25M+ homes. Local browser calculators with fixed charges &amp; baseline credits." />
+  <link rel="canonical" href="https://suyoi-prog.github.io/utilities/" />
+  <meta property="og:site_name" content="WattLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suyoi-prog.github.io/utilities/" />
+  <meta property="og:title" content="2026 Major U.S. Utility TOU &amp; Rate-Plan Calculators — WattLedger" />
+  <meta property="og:description" content="Side-by-side 2026 residential bill calculators for PG&amp;E, SCE, SDG&amp;E, Eversource MA, National Grid MA, Con Edison, and FPL." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WattLedger", "item": "https://suyoi-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Utility Rate Calculators", "item": "https://suyoi-prog.github.io/utilities/"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">W</span><span>WattLedger</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Simulator</a>
+        <a href="/utilities/" aria-current="page">Utilities</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/guides/tou-vs-flat-rate-ev-wfh-2026/">TOU Guide</a>
+        <a href="/methodology/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">WattLedger</a> / 2026 Utility Rate-Plan Calculators</div>
+    <article class="content-section" style="margin-top:8px;">
+      <h1>2026 Major U.S. Utility Time-of-Use &amp; Rate-Plan Calculators</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        Verified Dec 21, 2026 · 7 major U.S. electric utilities · Includes California ~$24 Base Services Charge, MA winter heat-pump discounts (R-1HP), and FPL 1,000 kWh inclining blocks.
+      </p>
+      <p>
+        Statewide EIA averages hide massive differences inside the same ZIP code—from <strong>67¢/kWh EV-TOU-5 spreads on SDG&amp;E</strong> to <strong>9.29¢/kWh winter heat-pump delivery discounts on National Grid MA</strong>. Pick your utility below to compare actual 2026 plans, baseline credits, fixed monthly fees, and break-even peak-hour thresholds.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Utility</th>
+              <th>Plans</th>
+              <th>Fixed / Mo</th>
+              <th>Max Rate Spread / Disc.</th>
+              <th>Est. Best Winter Bill (750 kWh)</th>
+              <th>Key Window / Mechanism</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/utilities/pge/"><strong>PG&amp;E</strong></a><br/><span class="kpi-sub">California · 2026 tariff</span></td><td class="mono">3 plans</td><td class="mono">$24.15</td><td class="mono">31.25¢/kWh</td><td class="mono">$228.11 (30.4¢)</td><td>4–9 PM daily (E-TOU-C / EV2-A / E-ELEC)</td></tr>
+            <tr><td><a href="/utilities/sce/"><strong>SCE</strong></a><br/><span class="kpi-sub">California · 2026 tariff</span></td><td class="mono">4 plans</td><td class="mono">$24.15</td><td class="mono">38.30¢/kWh</td><td class="mono">$249.90 (33.3¢)</td><td>4–9 PM daily (TOU-D-4-9PM &amp; PRIME)</td></tr>
+            <tr><td><a href="/utilities/sdge/"><strong>SDG&amp;E</strong></a><br/><span class="kpi-sub">California · 2026 tariff</span></td><td class="mono">2 plans</td><td class="mono">$23.80</td><td class="mono">67.56¢/kWh</td><td class="mono">$388.91 (51.9¢)</td><td>4–9 PM EVERY DAY (no weekend exemption)</td></tr>
+            <tr><td><a href="/utilities/eversource-ma/"><strong>Eversource MA</strong></a><br/><span class="kpi-sub">Massachusetts · 2026 tariff</span></td><td class="mono">3 plans</td><td class="mono">$10.00</td><td class="mono">7.83¢/kWh</td><td class="mono">$220.97 (29.5¢)</td><td>Seasonal Heat Pump Discount (no hourly TOU on R-1 / R-1HP)</td></tr>
+            <tr><td><a href="/utilities/national-grid-ma/"><strong>National Grid MA</strong></a><br/><span class="kpi-sub">Massachusetts · 2026 tariff</span></td><td class="mono">2 plans</td><td class="mono">$10.00</td><td class="mono">9.29¢/kWh</td><td class="mono">$252.26 (33.6¢)</td><td>Seasonal Heat Pump Discount (Nov–Apr delivery −9.29¢/kWh)</td></tr>
+            <tr><td><a href="/utilities/con-edison/"><strong>Con Edison</strong></a><br/><span class="kpi-sub">New York · Indicative est.</span></td><td class="mono">2 plans</td><td class="mono">$20.00</td><td class="mono">18.00¢/kWh</td><td class="mono">$138.12 (18.4¢)</td><td>Voluntary TOU weekdays 10 AM–9/10 PM (confirm exact window on bill)</td></tr>
+            <tr><td><a href="/utilities/fpl/"><strong>FPL</strong></a><br/><span class="kpi-sub">Florida · 2026 tariff</span></td><td class="mono">2 plans</td><td class="mono">$10.52</td><td class="mono">17.00¢/kWh</td><td class="mono">$102.45 (13.7¢)</td><td>RTR-1: Apr–Oct wkdays 12–9 PM | Nov–Mar wkdays 6–10 AM &amp; 6–10 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Interactive Utility Calculators</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="/utilities/pge/"><h3>PG&amp;E</h3><p>California · 3 plans · ~30.4¢/kWh eff. @ 750 kWh (winter)</p></a>
+        <a class="guide-card" href="/utilities/sce/"><h3>SCE</h3><p>California · 4 plans · ~33.3¢/kWh eff. @ 750 kWh (winter)</p></a>
+        <a class="guide-card" href="/utilities/sdge/"><h3>SDG&amp;E</h3><p>California · 2 plans · ~51.9¢/kWh eff. @ 750 kWh (winter)</p></a>
+        <a class="guide-card" href="/utilities/eversource-ma/"><h3>Eversource MA</h3><p>Massachusetts · 3 plans · ~29.5¢/kWh eff. @ 750 kWh (winter)</p></a>
+        <a class="guide-card" href="/utilities/national-grid-ma/"><h3>National Grid MA</h3><p>Massachusetts · 2 plans · ~33.6¢/kWh eff. @ 750 kWh (winter)</p></a>
+        <a class="guide-card" href="/utilities/con-edison/"><h3>Con Edison</h3><p>New York · 2 plans · ~18.4¢/kWh eff. @ 750 kWh (winter)</p></a>
+        <a class="guide-card" href="/utilities/fpl/"><h3>FPL</h3><p>Florida · 2 plans · ~13.7¢/kWh eff. @ 750 kWh (winter)</p></a>
+      </div>
+
+      <p class="kpi-sub" style="margin-top:16px;">Independent educational rate comparison compiled from published utility tariffs and regulatory advisories as of December 2026. Rates vary by baseline territory, CCA/municipal aggregator supply, taxes, and seasonal resets; confirm exact schedules on your utility bill before switching plans.</p>
+      <p class="cta-row">
+        <a class="btn-primary" href="/">Open Whole-Home Appliance + EV Simulator &rarr;</a>
+        <a class="btn-secondary" href="/guides/california-24-base-services-charge-break-even-2026/">CA $24.15 Base Charge Break-Even &rarr;</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>WattLedger</strong> · Verified Dec 21, 2026 · 2026 Published Utility Tariffs &amp; U.S. EIA Data</div>
+      <div class="footer-links">
+        <a href="/">Simulator</a>
+        <a href="/states/">50 States</a>
+        <a href="/appliances/">Appliances</a>
+        <a href="/methodology/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+</body>
+</html>
