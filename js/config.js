@@ -1,7 +1,7 @@
 export const SITE_CONFIG = Object.freeze({
   siteId: "S001",
   brandName: "WattLedger",
-  version: "1.7.1",
+  version: "1.7.2",
   dataVerifiedDate: "2026-12-22",
   eiaSnapshotLabel: "U.S. EIA Electric Power Monthly Table 5.6.A (September 2026, released Nov 24, 2026)",
   // Hard guardrail: ads stay strictly OFF until BOTH Google site approval AND owner ad activation approval.

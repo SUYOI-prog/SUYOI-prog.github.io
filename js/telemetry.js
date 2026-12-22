@@ -69,8 +69,7 @@ export function buildGa4GlobalConsentDefaults(optOutSignal = false) {
     ad_storage: "denied",
     analytics_storage: optOutSignal ? "denied" : "granted",
     ad_user_data: "denied",
-    ad_personalization: "denied",
-    wait_for_update: 500
+    ad_personalization: "denied"
   };
 }
 
@@ -80,8 +79,7 @@ export function buildGa4EeaConsentDefaults() {
     analytics_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
-    region: [...EEA_UK_CH_REGIONS],
-    wait_for_update: 500
+    region: [...EEA_UK_CH_REGIONS]
   };
 }
 
@@ -194,9 +192,9 @@ export function initAnonymousAnalytics() {
     const internalTest = isInternalTestTraffic();
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
-    // Regional Google Consent Mode v2: set global defaults + stricter EEA/UK/CH defaults BEFORE loading gtag.js
-    window.gtag("consent", "default", buildGa4GlobalConsentDefaults(browserSignalsOptOut()));
+    // Regional Google Consent Mode v2: region-specific EEA/UK/CH defaults FIRST, global fallback SECOND (per Google Tag docs)
     window.gtag("consent", "default", buildGa4EeaConsentDefaults());
+    window.gtag("consent", "default", buildGa4GlobalConsentDefaults(browserSignalsOptOut()));
     window.gtag("js", new Date());
     const gaConfig = {
       anonymize_ip: true,
@@ -207,6 +205,7 @@ export function initAnonymousAnalytics() {
     if (internalTest) {
       gaConfig.debug_mode = true;
       gaConfig.traffic_type = "internal";
+      window.gtag("set", { debug_mode: true, traffic_type: "internal" });
       window.__WATTL_GA4_DEBUG_LOG__ = window.__WATTL_GA4_DEBUG_LOG__ || [];
       window.__WATTL_GA4_DEBUG_LOG__.push({ type: "config", measurementId, gaConfig });
     }
