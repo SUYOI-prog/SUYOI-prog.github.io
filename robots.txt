@@ -5,3 +5,4 @@ User-agent: Mediapartners-Google
 Allow: /
 
 Sitemap: https://suyoi-prog.github.io/sitemap.xml
+Sitemap: https://suyoi-prog.github.io/hakocalc/sitemap.xml
