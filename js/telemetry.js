@@ -107,13 +107,44 @@ export function buildAnonymousPayload(eventName, category = "simulator", source 
   };
 }
 
-export function buildGa4EventPayload(payload, siteId = SITE_CONFIG.siteId) {
+export function isInternalTestTraffic() {
+  try {
+    if (typeof window === "undefined") return false;
+    const host = (window.location && window.location.hostname || "").toLowerCase();
+    if (host === "localhost" || host === "127.0.0.1") return true;
+    const params = new URLSearchParams(window.location.search || "");
+    if (params.get("wl_debug") === "1" || params.get("traffic_type") === "internal") {
+      try {
+        window.sessionStorage.setItem("wl_debug", "1");
+      } catch {
+        // ignore storage restriction
+      }
+      return true;
+    }
+    try {
+      if (window.sessionStorage.getItem("wl_debug") === "1") return true;
+    } catch {
+      // ignore
+    }
+    if (typeof navigator !== "undefined" && navigator.webdriver === true) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+export function buildGa4EventPayload(payload, siteId = SITE_CONFIG.siteId, internalTest = false) {
   if (!payload || !ALLOWED_EVENTS.has(payload.event)) return null;
-  return {
+  const out = {
     event_category: sanitizeTag(payload.category, "simulator"),
     traffic_source_group: sanitizeTag(payload.source, "direct"),
     portfolio_site_id: sanitizeTag(siteId, "s001")
   };
+  if (internalTest) {
+    out.traffic_type = "internal";
+    out.debug_mode = true;
+  }
+  return out;
 }
 
 function readCounters() {
@@ -160,18 +191,26 @@ export function initAnonymousAnalytics() {
       analyticsBootstrapped = true;
       return true;
     }
+    const internalTest = isInternalTestTraffic();
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
     // Regional Google Consent Mode v2: set global defaults + stricter EEA/UK/CH defaults BEFORE loading gtag.js
     window.gtag("consent", "default", buildGa4GlobalConsentDefaults(browserSignalsOptOut()));
     window.gtag("consent", "default", buildGa4EeaConsentDefaults());
     window.gtag("js", new Date());
-    window.gtag("config", measurementId, {
+    const gaConfig = {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       send_page_view: true
-    });
+    };
+    if (internalTest) {
+      gaConfig.debug_mode = true;
+      gaConfig.traffic_type = "internal";
+      window.__WATTL_GA4_DEBUG_LOG__ = window.__WATTL_GA4_DEBUG_LOG__ || [];
+      window.__WATTL_GA4_DEBUG_LOG__.push({ type: "config", measurementId, gaConfig });
+    }
+    window.gtag("config", measurementId, gaConfig);
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
@@ -225,8 +264,13 @@ export function trackEvent(eventName, category = "simulator") {
     if (provider === "none" || payload.event === "page_view" || typeof window === "undefined") return;
 
     if (provider === "ga4" && typeof window.gtag === "function") {
-      const ga4Params = buildGa4EventPayload(payload, SITE_CONFIG.siteId);
+      const internalTest = isInternalTestTraffic();
+      const ga4Params = buildGa4EventPayload(payload, SITE_CONFIG.siteId, internalTest);
       if (ga4Params) {
+        if (internalTest) {
+          window.__WATTL_GA4_DEBUG_LOG__ = window.__WATTL_GA4_DEBUG_LOG__ || [];
+          window.__WATTL_GA4_DEBUG_LOG__.push({ type: "event", event: payload.event, params: ga4Params });
+        }
         window.gtag("event", payload.event, ga4Params);
       }
     } else if (provider === "posthog" && window.posthog && typeof window.posthog.capture === "function") {
